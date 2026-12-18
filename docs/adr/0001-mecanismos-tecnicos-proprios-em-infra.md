@@ -1,6 +1,6 @@
 # ADR-0001: Implementar os mecanismos técnicos próprios em Infra
 
-- **Status**: Proposto
+- **Status**: Aceito
 - **Data**: 18/12/2026
 - **Decisores**: mantenedores do serviço
 - **Relacionado**: Princípios II, III, V, VI, VIII e IX da constituição; job `factory/002-implementar-os-mecanismos-t` (issue #8)
