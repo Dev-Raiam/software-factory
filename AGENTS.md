@@ -10,26 +10,34 @@ detalhes em fonte monoespaçada).
 
 ## Estado do projeto
 
-O repositório ainda não tem código de aplicação. Por enquanto ele contém só a
-software factory (`.claude/` e `factory/`). Quando o projeto ganhar uma stack,
-atualize as seções abaixo e troque a detecção automática de `factory/checks.sh`
-pelos comandos explícitos.
+O site é estático (HTML, CSS e JavaScript puros, sem framework e sem etapa de
+build) e fica em `site/`: `index.html`, `styles.css`, `app.js` e os dados de
+exemplo em `site/data/noticias.json`. A software factory fica em `.claude/` e
+`factory/`. Quando o projeto ganhar uma stack com ferramentas, atualize as
+seções abaixo e troque a detecção automática de `factory/checks.sh` pelos
+comandos explícitos.
 
 ## Setup de um checkout novo
 
-- Não há dependências nem arquivos de ambiente ainda.
+- Nenhuma dependência: basta Python (ou qualquer servidor estático) para servir
+  o site. Não há arquivos de ambiente.
 - Requisitos da fábrica: `git`, `gh` autenticado, Python 3.10+ e Claude Code.
   No Windows, os scripts rodam pelo Git Bash.
 
 ## Servidor de desenvolvimento
 
-Não há. Quando houver, documente aqui como iniciá-lo numa porta dada
-(a fábrica reserva portas a partir de 5100, de 10 em 10, por job).
+`cd site && python -m http.server <porta>` (ex.: `5100`) e abra
+`http://localhost:<porta>/`. A fábrica reserva portas a partir de 5100, de 10
+em 10, por job. Abrir o `index.html` direto pelo sistema de arquivos
+(`file://`) não carrega as notícias: o navegador bloqueia o `fetch` do JSON e a
+página mostra só uma mensagem de erro.
 
 ## Validação
 
 `bash factory/checks.sh` — detecta a stack (Node, Python, Go ou .NET) e roda
-lint, typecheck, testes e build que existirem. Sem código, termina com 0.
+lint, typecheck, testes e build que existirem. O site estático não tem
+`package.json` nem outro manifesto, então o script não tem o que checar e
+termina com 0; valide o site servindo-o e abrindo-o no navegador.
 
 ## Software factory
 
