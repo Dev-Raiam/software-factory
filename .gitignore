@@ -1,2 +1,5 @@
 /factory/jobs/
 /.worktrees/
+bin/
+obj/
+TestResults/

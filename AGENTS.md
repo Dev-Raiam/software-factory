@@ -12,11 +12,29 @@ e operações; o comportamento de tela fica no aplicativo.
 
 ## Estado do projeto
 
-O repositório ainda não tem código de aplicação. Por enquanto ele contém a
-software factory (`.claude/` e `factory/`) e os padrões do serviço em `docs/`.
-A stack é .NET 10 / C#, um serviço de API ASP.NET Core. Quando o código existir,
-atualize as seções abaixo e troque a detecção automática de `factory/checks.sh`
-pelos comandos explícitos.
+A solução `Irrigacao.slnx` (.NET 10 / C#) tem a API ASP.NET Core em `src/` e os
+projetos de teste em `tests/`. A API ainda não tem nenhuma feature: expõe só
+`/health/live` e `/health/ready`, o tratador único de exceções e a configuração
+obrigatória `Service:Name`, validada na inicialização. As pastas de `src/` seguem
+o Princípio III da constituição: `Program.cs`, `Setup/`, `Features/` (vazia),
+`Domain/` (vazia) e `Infra/` (`Configuration/`, `Errors/`). Além do código, o
+repositório tem a software factory (`.claude/` e `factory/`) e os padrões do
+serviço em `docs/`.
+
+O `factory/checks.sh` ainda detecta a stack e, ao achar o `.slnx`, roda
+`dotnet build --nologo -warnaserror` e `dotnet test --nologo --no-build`. Trocar
+essa detecção pelos comandos explícitos cabe a uma pessoa, porque o arquivo é
+protegido (`protected_paths` em `factory/config.json`).
+
+## Caminhos importantes
+
+- `Irrigacao.slnx`: a solução, na raiz; `global.json`, `Directory.Build.props`,
+  `.editorconfig` e `.config/dotnet-tools.json` configuram SDK, build e formatação.
+- `src/`: o projeto da API, `src/Irrigacao.Api.csproj`.
+- `tests/Irrigacao.Arquitetura.Tests/`: testes de arquitetura (NetArchTest), do
+  espelhamento de namespace e da ausência de comentários (Roslyn).
+- `tests/Irrigacao.Integracao.Tests/`: testes do host HTTP com
+  `WebApplicationFactory<Program>`.
 
 ## Padrões de arquitetura e código
 
@@ -34,19 +52,27 @@ Leia antes de especificar, construir, revisar ou aprovar qualquer mudança:
 
 ## Setup de um checkout novo
 
-- Não há dependências nem arquivos de ambiente ainda.
+- .NET SDK 10 ou mais novo: o `global.json` fixa a 10.0.100 com
+  `rollForward: latestMajor` e aceita a SDK mais nova instalada. Os testes rodam
+  no runtime do .NET 10.
+- `dotnet restore` e `dotnet tool restore` (instala o CSharpier local).
 - Requisitos da fábrica: `git`, `gh` autenticado, Python 3.10+ e Claude Code.
   No Windows, os scripts rodam pelo Git Bash.
 
 ## Servidor de desenvolvimento
 
-Não há. Quando houver, documente aqui como iniciá-lo numa porta dada
-(a fábrica reserva portas a partir de 5100, de 10 em 10, por job).
+`dotnet run --project src/Irrigacao.Api.csproj --urls http://localhost:<porta>`,
+por exemplo `--urls http://localhost:5100` (a fábrica reserva portas a partir de
+5100, de 10 em 10, por job). `GET /health/live` responde 200 quando a API está no
+ar.
 
 ## Validação
 
-`bash factory/checks.sh` — detecta a stack (Node, Python, Go ou .NET) e roda
-lint, typecheck, testes e build que existirem. Sem código, termina com 0.
+- `dotnet build -warnaserror`: compila a solução; um aviso ou um arquivo fora do
+  formato do CSharpier (`CSharpier_Check`) quebra o build.
+- `dotnet test`: roda os testes de arquitetura e de integração.
+- `dotnet csharpier format .`: formata o código antes do build.
+- `bash factory/checks.sh`: o comando da fábrica, que roda o build e os testes.
 
 ## Software factory
 

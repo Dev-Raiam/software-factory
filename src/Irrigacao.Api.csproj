@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>Irrigacao.Api</RootNamespace>
+    <AssemblyName>Irrigacao.Api</AssemblyName>
+  </PropertyGroup>
+</Project>
