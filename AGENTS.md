@@ -12,7 +12,10 @@ detalhes em fonte monoespaçada).
 
 O site é estático (HTML, CSS e JavaScript puros, sem framework e sem etapa de
 build) e fica em `site/`: `index.html`, `styles.css`, `app.js` e os dados de
-exemplo em `site/data/noticias.json`. A software factory fica em `.claude/` e
+exemplo em `site/data/noticias.json`. A navegação fica em `app.js`: o Explorer
+é uma árvore gerada dos dados (uma pasta por categoria, com as notícias como
+arquivos) e cada notícia abre numa aba própria do editor, ao lado de uma aba
+fixa com a lista da seleção atual. A software factory fica em `.claude/` e
 `factory/`. Quando o projeto ganhar uma stack com ferramentas, atualize as
 seções abaixo e troque a detecção automática de `factory/checks.sh` pelos
 comandos explícitos.
