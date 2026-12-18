@@ -1,7 +1,9 @@
 using Irrigacao.Api.Infra.Configuration;
+using Irrigacao.Api.Infra.Data;
 using Irrigacao.Api.Infra.Errors;
 using Irrigacao.Api.Infra.Json;
 using Irrigacao.Api.Infra.Mediator;
+using Irrigacao.Api.Infra.Outbox;
 using Irrigacao.Api.Infra.Results;
 using Irrigacao.Api.Infra.Versioning;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -20,9 +22,13 @@ public static class ApiConfig
             .ValidateDataAnnotations()
             .ValidateOnStart();
 
+        services.AddExceptionHandler<SqlServerExceptionHandler>();
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
         services.AddHealthChecks();
+
+        services.AddIrrigacaoData();
+        services.AddOutboxPublisher();
 
         services.AddControllers().AddServiceJsonOptions().AddBoundaryValidation();
         services.AddMediator(typeof(ApiConfig).Assembly);
