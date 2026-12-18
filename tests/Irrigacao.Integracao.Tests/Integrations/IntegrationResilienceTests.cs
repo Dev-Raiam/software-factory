@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using System.Net;
+using System.Net.Http.Headers;
 using Irrigacao.Api.Infra.Integrations.Automacao;
 
 namespace Irrigacao.Integracao.Tests.Integrations;
@@ -148,6 +149,30 @@ public sealed class IntegrationResilienceTests
             handler,
             new Dictionary<string, string?> { ["Integrations:Automacao:MaxRetryAttempts"] = "0" }
         );
+
+        var consulta = await host.Gateway<IAutomacaoGateway>()
+            .ObterSituacaoAsync(ContaId, IrrigacaoId, CancellationToken.None);
+
+        Assert.Same(ConsultaSituacaoAutomacao.Indisponivel, consulta);
+        Assert.Single(handler.Requests);
+    }
+
+    [Theory]
+    [InlineData("application/json; charset=charset-inexistente")]
+    [InlineData("application/json; charset=utf-7")]
+    public async Task Charset_invalido_na_resposta_vira_indisponivel_sem_excecao(string contentType)
+    {
+        var handler = new StubHttpMessageHandler(
+            (_, _) =>
+            {
+                var content = new StringContent(CredenciadaBody);
+                content.Headers.ContentType = MediaTypeHeaderValue.Parse(contentType);
+                return Task.FromResult(
+                    new HttpResponseMessage(HttpStatusCode.OK) { Content = content }
+                );
+            }
+        );
+        using var host = new GatewayHost(handler);
 
         var consulta = await host.Gateway<IAutomacaoGateway>()
             .ObterSituacaoAsync(ContaId, IrrigacaoId, CancellationToken.None);

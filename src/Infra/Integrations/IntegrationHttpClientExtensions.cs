@@ -38,6 +38,8 @@ internal static class IntegrationHttpClientExtensions
                     is HttpRequestException
                         or TimeoutRejectedException
                         or JsonException
+                        or InvalidOperationException
+                        or NotSupportedException
                         or OperationCanceledException
             )
         {
