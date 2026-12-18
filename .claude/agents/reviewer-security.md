@@ -38,6 +38,10 @@ is in the main checkout; your one file goes there.
   file paths or templates unescaped.
 - **XSS**: raw HTML rendering, markdown rendering, and user-supplied strings put
   into the DOM, URLs or meta tags.
+- **Content pipeline**: this is a news site. Article bodies, RSS/API feeds and
+  scraped pages are untrusted input: sanitize before rendering, and guard any
+  server-side fetch of a URL against SSRF. Any editor/admin area must be
+  authenticated.
 - **Data exposure**: responses, logs or public documents that leak ids, emails,
   tokens or internal errors.
 - **Payments and identity**: anything that can grant access, skip a webhook

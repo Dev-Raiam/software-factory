@@ -2,6 +2,12 @@
 
 Repositório: https://github.com/Dev-Raiam/software-factory (branch padrão `main`).
 
+## Objetivo
+
+Site web público de informações e novidades de tecnologia da atualidade, com
+design no estilo Visual Studio (tema escuro de editor, barras laterais, abas,
+detalhes em fonte monoespaçada).
+
 ## Estado do projeto
 
 O repositório ainda não tem código de aplicação. Por enquanto ele contém só a

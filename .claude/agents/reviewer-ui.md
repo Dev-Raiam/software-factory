@@ -53,6 +53,10 @@ never kill by process name.
 - Alignment, spacing rhythm and hierarchy hold up, and nothing overflows at
   phone width.
 - Text contrast is readable.
+- The Visual Studio–style identity holds: dark editor palette, side bar and
+  tab layout, monospace for code-like accents, a readable sans-serif for
+  article text. Design tokens, theme and shared components live wherever
+  `AGENTS.md` says; once they exist, flag anything that bypasses them.
 
 If the branch has no visual change, write PASS and say so.
 
