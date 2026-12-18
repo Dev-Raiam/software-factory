@@ -12,6 +12,14 @@ tabela, evento ou integração nova entra aqui no mesmo pull request.
 |---|---|---|---|---|
 | — | Nenhuma ainda | — | — | — |
 
+## Endpoints técnicos públicos
+
+<!-- Rotas sem feature e sem versão que não exigem JWT (Princípio VI). -->
+| Rota | Método | Acesso | Motivo |
+|---|---|---|---|
+| `/health/live` | `GET` | público | O orquestrador consulta a rota sem token para saber se o processo está vivo. |
+| `/health/ready` | `GET` | público | O orquestrador consulta a rota sem token para saber se o serviço pode receber tráfego. |
+
 ## Referências aprovadas entre features
 
 <!-- Princípio IV. Só uma pessoa adiciona linhas aqui; uma referência que não esteja aqui é violação. -->
