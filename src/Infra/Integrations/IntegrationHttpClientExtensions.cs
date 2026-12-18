@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Irrigacao.Api.Infra.Json;
 using Polly.Timeout;
 
 namespace Irrigacao.Api.Infra.Integrations;
@@ -24,7 +25,7 @@ internal static class IntegrationHttpClientExtensions
             }
 
             return await response.Content.ReadFromJsonAsync<TResponse>(
-                IntegrationJsonOptions.Serializer,
+                ServiceJsonOptions.Default,
                 cancellationToken
             );
         }

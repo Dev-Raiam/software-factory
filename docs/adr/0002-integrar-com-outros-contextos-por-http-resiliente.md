@@ -56,8 +56,8 @@ Toda integração com outro contexto segue este padrão:
   "não foi possível verificar". O cancelamento do chamador propaga `OperationCanceledException`. Cada resultado
   indisponível escreve um `Warning`, em português, sem o corpo da resposta.
 - A conta é parâmetro de cada método. A integração nunca a lê da requisição de entrada.
-- JSON com `System.Text.Json`, em camelCase, com opções locais a esses contratos até que as opções únicas de
-  `src/Infra/Json/` (ADR-0001, issue #8) sejam mescladas.
+- JSON com `System.Text.Json` e as opções únicas do serviço, `ServiceJsonOptions.Default` de `src/Infra/Json/`
+  (ADR-0001); nenhuma opção de JSON local às integrações.
 - Os contratos de saída são provisórios e não levam autenticação. Ambos mudam quando os contextos publicarem os
   seus contratos.
 
@@ -75,7 +75,6 @@ Toda integração com outro contexto segue este padrão:
 - Uma dependência externa nova, `Microsoft.Extensions.Http.Resilience`, e a sua dependência transitiva Polly.
 - Os contratos de saída são provisórios e as chamadas vão sem autenticação: uma lacuna a fechar quando os contextos
   publicarem os seus contratos.
-- As opções de JSON locais duplicam temporariamente as de `src/Infra/Json/` até a migração pós-#8.
 - Sem circuit breaker nem cache: um contexto fora do ar custa o tempo total configurado a cada consulta.
 
 ## Verificação

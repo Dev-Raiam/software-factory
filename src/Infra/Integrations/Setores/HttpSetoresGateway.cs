@@ -1,3 +1,5 @@
+using Irrigacao.Api.Infra.Json;
+
 namespace Irrigacao.Api.Infra.Integrations.Setores;
 
 internal sealed partial class HttpSetoresGateway(
@@ -70,7 +72,7 @@ internal sealed partial class HttpSetoresGateway(
 
     private async Task<Dictionary<Guid, ConsultaConsolidadoSetores>> ConsultarConsolidadosAsync(
         Guid contaId,
-        IReadOnlyList<Guid> irrigacaoIds,
+        List<Guid> irrigacaoIds,
         CancellationToken cancellationToken
     )
     {
@@ -79,7 +81,7 @@ internal sealed partial class HttpSetoresGateway(
             $"v1/contas/{contaId}/irrigacoes/consolidado",
             JsonContent.Create(
                 new ConsolidadoSetoresRequest { IrrigacaoIds = irrigacaoIds },
-                options: IntegrationJsonOptions.Serializer
+                options: ServiceJsonOptions.Default
             ),
             cancellationToken
         );
