@@ -1,4 +1,5 @@
 using System.Net;
+using Irrigacao.Integracao.Tests.Integrations;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 
@@ -15,7 +16,9 @@ public sealed class OpenApiDocumentTests(WebApplicationFactory<Program> factory)
     )
     {
         using var client = factory
-            .WithWebHostBuilder(builder => builder.UseEnvironment(environment))
+            .WithWebHostBuilder(builder =>
+                builder.UseEnvironment(environment).UseIntegrationBaseUrls()
+            )
             .CreateClient();
 
         using var response = await client.GetAsync("/openapi/v1.json");

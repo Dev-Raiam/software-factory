@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Irrigacao.Integracao.Tests.Integrations;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
@@ -24,16 +25,7 @@ public sealed class GlobalExceptionHandlerTests
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseEnvironment(environment);
-            builder.UseSetting("Integrations:Automacao:BaseUrl", "http://automacao.teste");
-            builder.UseSetting("Integrations:Setores:BaseUrl", "http://setores.teste");
-            builder.UseSetting(
-                "Integrations:FiltrosRetencao:BaseUrl",
-                "http://filtros-retencao.teste"
-            );
-            builder.UseSetting(
-                "Integrations:FiltrosSeguranca:BaseUrl",
-                "http://filtros-seguranca.teste"
-            );
+            builder.UseIntegrationBaseUrls();
             builder.ConfigureServices(services =>
                 services.AddSingleton<IStartupFilter, FailingRouteStartupFilter>()
             );
