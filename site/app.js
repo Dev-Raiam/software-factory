@@ -214,7 +214,7 @@ function renderizar() {
   abasBarra.replaceChildren(...elementos);
   const idAtivo = abaAtiva === -1 ? "aba-lista" : `aba-${abaAtiva}`;
   const botaoAtivo = document.getElementById(idAtivo);
-  botaoAtivo.scrollIntoView({ block: "nearest", inline: "nearest" });
+  botaoAtivo.closest(".tab").scrollIntoView({ block: "nearest", inline: "nearest" });
   painel.setAttribute("aria-labelledby", idAtivo);
 
   painelLista.hidden = abaAtiva !== -1;
