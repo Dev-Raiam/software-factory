@@ -43,6 +43,37 @@ public sealed class IrrigacoesOpenApiTests(ApiFactory factory) : IClassFixture<A
     }
 
     [Fact]
+    public async Task Alterar_identificacao_documenta_os_status_a_tag_e_o_exemplo_de_entrada()
+    {
+        using var client = factory.CreateClient();
+
+        using var document = JsonDocument.Parse(await client.GetStringAsync("/openapi/v1.json"));
+
+        var put = document
+            .RootElement.GetProperty("paths")
+            .GetProperty("/v1/irrigacoes/{irrigacaoId}/identificacao")
+            .GetProperty("put");
+        Assert.Equal(
+            ["200", "400", "401", "403", "404", "409"],
+            put.GetProperty("responses").EnumerateObject().Select(status => status.Name).Order()
+        );
+        Assert.Equal(
+            ["Irrigações"],
+            put.GetProperty("tags").EnumerateArray().Select(t => t.GetString())
+        );
+        var schema = document
+            .RootElement.GetProperty("components")
+            .GetProperty("schemas")
+            .GetProperty("Request.Irrigacoes.AlterarIdentificacao");
+        Assert.Equal(
+            ["identificacao"],
+            schema.GetProperty("properties").EnumerateObject().Select(campo => campo.Name)
+        );
+        var exemplo = Assert.Single(schema.GetProperty("examples").EnumerateArray());
+        Assert.Equal(["identificacao"], exemplo.EnumerateObject().Select(campo => campo.Name));
+    }
+
+    [Fact]
     public async Task Documento_v1_publica_as_rotas_de_listagem_e_existencia_e_o_schema_da_listagem()
     {
         using var client = factory.CreateClient();

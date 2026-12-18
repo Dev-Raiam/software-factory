@@ -11,7 +11,9 @@ public static class OpenApiConfig
     {
         builder.Services.AddOpenApiConventions();
         builder.Services.ConfigureAll<OpenApiOptions>(options =>
-            options.AddSchemaTransformer<AdicionarIrrigacaoExample>()
+            options
+                .AddSchemaTransformer<AdicionarIrrigacaoExample>()
+                .AddSchemaTransformer<AlterarIdentificacaoExample>()
         );
         builder.AddOpenApi();
 
