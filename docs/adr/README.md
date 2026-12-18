@@ -6,4 +6,4 @@ os passa a `Aceito` ou `Rejeitado`.
 
 | ADR | Título | Status | Data |
 |---|---|---|---|
-| — | Nenhum ainda | — | — |
+| [ADR-0001](0001-mecanismos-tecnicos-proprios-em-infra.md) | Implementar os mecanismos técnicos próprios em Infra | Aceito | 18/12/2026 |
