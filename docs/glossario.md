@@ -31,4 +31,6 @@ Tradução canônica de cada termo entre o domínio (português) e o código té
 | Tamanho da página | `TamanhoPagina` | Quantidade de itens pedida por página numa listagem; padrão 20, máximo 100 (Princípio IX). |
 | Termo de pesquisa | `TermoPesquisa` | Texto pesquisado na identificação e nos métodos (CP14). |
 | Impedimento | `Impedimento` | Condição que impede arquivar ou remover (RN30, RN37–39, RN84, RN89). |
+| Evento de integração | `IntegrationEvent` | Fato publicado para outros contextos pelo Outbox, com id, momento em UTC e nome de contrato (Princípio VII, ADR-0004). |
+| Locatário | `Tenant` | A conta dona dos dados, identificada por `ContaId`; vem do token (Princípio VI). |
 | Solicitação de criação | `SolicitacaoCriacao` | Evento que pede a outro contexto a inicialização de setores ou filtros (seção 9.1). |

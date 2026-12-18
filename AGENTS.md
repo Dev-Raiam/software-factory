@@ -15,8 +15,8 @@ e operações; o comportamento de tela fica no aplicativo.
 A solução `Irrigacao.slnx` (.NET 10 / C#) tem a API ASP.NET Core em `src/` e os
 projetos de teste em `tests/`. A API ainda não tem nenhuma feature: expõe
 `/health/live`, `/health/ready` e o documento OpenAPI em `/openapi/v1.json`, o
-tratador único de exceções e a configuração obrigatória `Service:Name`, validada
-na inicialização. As pastas de `src/` seguem o Princípio III da constituição:
+tratador único de exceções e as configurações obrigatórias `Service:Name` e
+`ConnectionStrings:Irrigacao`, validadas na inicialização. As pastas de `src/` seguem o Princípio III da constituição:
 `Program.cs`, `Setup/` (`ApiConfig`, `OpenApiConfig`), `Features/` (vazia),
 `Domain/` (vazia) e `Infra/`, com os mecanismos técnicos que toda feature usa
 (ADR-0001, `docs/adr/0001-mecanismos-tecnicos-proprios-em-infra.md`):
@@ -35,8 +35,20 @@ na inicialização. As pastas de `src/` seguem o Princípio III da constituiçã
   `Response.<Feature>.<Variação>`) e o transformador que publica o `[Description]`
   dos endpoints.
 - `Infra/Versioning/`: versionamento por segmento de URL (`v{version:apiVersion}`).
-- `Infra/Configuration/` e `Infra/Errors/`: as opções do serviço e o tratador de
-  exceções.
+- `Infra/Configuration/` e `Infra/Errors/`: as opções do serviço, o tratador de
+  exceções e o `SqlServerExceptionHandler` (2601/2627 → 409, 547 na remoção → 400).
+- `Infra/Data/` (ADR-0004): o contexto de dados único `IrrigacaoDbContext` (SQL
+  Server, Fluent API em `Mappings/`, migrações em `Migrations/`, filtro global por
+  conta nas entidades `ITenant`), `IUnitOfWork<TContexto>` (o `Commit` grava estado
+  e eventos numa transação), o interceptor de conta e `AddIrrigacaoData()`.
+- `Infra/Events/`: `IntegrationEvent`, a base dos eventos de integração, que o
+  handler adiciona com `AddEvent` e grava com o auxiliar `Commit` do
+  `CommandHandler`.
+- `Infra/Outbox/`: a tabela `dbo.OutboxMessages`, o publicador em segundo plano
+  (backoff exponencial) e `IOutboxTransport`, com a implementação de log até a
+  escolha do broker.
+- `Infra/Tenancy/`: `ITenant` (`ContaId`) e `ICurrentTenant`, a conta atual; até a
+  issue #9, `NoCurrentTenant` não devolve conta.
 
 Além do código, o repositório tem a software factory (`.claude/` e `factory/`) e
 os padrões do serviço em `docs/`.
@@ -53,12 +65,16 @@ protegido (`protected_paths` em `factory/config.json`).
 - `src/`: o projeto da API, `src/Irrigacao.Api.csproj`.
 - `tests/Irrigacao.Arquitetura.Tests/`: testes de arquitetura (NetArchTest), do
   espelhamento de namespace, da ausência de comentários (Roslyn), de classes
-  agregadoras de handlers e de modelos de resposta fora de `Response/`.
+  agregadoras de handlers, de modelos de resposta fora de `Response/` e de
+  controllers que usam o contexto de dados.
 - `tests/Irrigacao.Infra.Tests/`: testes dos mecanismos de `src/Infra/` sem HTTP
   (varredura de handlers, `ResponseResult`, paginação, lista de `$type`, nomes de
   schema).
-- `tests/Irrigacao.Integracao.Tests/`: testes do host HTTP com
-  `WebApplicationFactory<Program>`.
+- `tests/Irrigacao.Integracao.Tests/`: testes do host HTTP com o `ApiFactory`
+  (`WebApplicationFactory<Program>` com a connection string de teste) e os testes
+  de banco (ADR-0003). `Dados/` tem a fixture `BancoDeTestes`, o contexto derivado
+  e as entidades e o evento de amostra, só de teste; `Contrato/Snapshots/` tem os
+  snapshots de contrato (`ATUALIZAR_SNAPSHOTS=1` os regrava).
 - `tests/Irrigacao.Integracao.Tests/Features/Exemplo/`: a feature de exemplo, só
   de teste, carregada pelo `ExemploApiFactory`. É a referência de como escrever um
   caso de uso (`Controller.cs`, `Commands/`, `Queries/`, `Response/`) e não entra
@@ -83,7 +99,28 @@ Leia antes de especificar, construir, revisar ou aprovar qualquer mudança:
 - .NET SDK 10 ou mais novo: o `global.json` fixa a 10.0.100 com
   `rollForward: latestMajor` e aceita a SDK mais nova instalada. Os testes rodam
   no runtime do .NET 10.
-- `dotnet restore` e `dotnet tool restore` (instala o CSharpier local).
+- `dotnet restore` e `dotnet tool restore` (instala o CSharpier e o `dotnet ef`
+  locais).
+- SQL Server LocalDB (`MSSQLLocalDB`), usado pelos testes de banco (ADR-0003).
+- Variáveis de ambiente:
+  - `ConnectionStrings__Irrigacao`: a connection string da API, obrigatória para
+    subir o serviço e para o `dotnet ef`; nunca é versionada. Exemplo local:
+    `Server=(localdb)\MSSQLLocalDB;Database=IrrigacaoDev;Integrated Security=true;TrustServerCertificate=true`.
+  - `IRRIGACAO_TESTS_SQLSERVER` (opcional): a connection string do servidor dos
+    testes; sem ela, os testes usam o LocalDB.
+
+### Migrações
+
+Com `ConnectionStrings__Irrigacao` definida:
+
+- Criar: `dotnet ef migrations add <Nome> --project src/Irrigacao.Api.csproj --output-dir Infra/Data/Migrations`.
+  Tire do arquivo gerado os comentários e os `#pragma warning` (o teste de
+  comentários e o build sem supressões quebram) e rode o CSharpier.
+- Listar: `dotnet ef migrations list --project src/Irrigacao.Api.csproj`.
+- Aplicar localmente: `dotnet ef database update --project src/Irrigacao.Api.csproj`.
+
+Toda migração é expandir/migrar/contrair: compatível com a versão anterior do
+serviço em execução; remover ou renomear coluna exige duas entregas.
 - Requisitos da fábrica: `git`, `gh` autenticado, Python 3.10+ e Claude Code.
   No Windows, os scripts rodam pelo Git Bash.
 
@@ -91,14 +128,15 @@ Leia antes de especificar, construir, revisar ou aprovar qualquer mudança:
 
 `dotnet run --project src/Irrigacao.Api.csproj --urls http://localhost:<porta>`,
 por exemplo `--urls http://localhost:5100` (a fábrica reserva portas a partir de
-5100, de 10 em 10, por job). `GET /health/live` responde 200 quando a API está no
+5100, de 10 em 10, por job), com `ConnectionStrings__Irrigacao` definida. `GET /health/live` responde 200 quando a API está no
 ar.
 
 ## Validação
 
 - `dotnet build -warnaserror`: compila a solução; um aviso ou um arquivo fora do
   formato do CSharpier (`CSharpier_Check`) quebra o build.
-- `dotnet test`: roda os testes de arquitetura e de integração.
+- `dotnet test`: roda os testes de arquitetura e de integração; os testes de
+  banco precisam do LocalDB (ou de `IRRIGACAO_TESTS_SQLSERVER`) e falham sem ele.
 - `dotnet csharpier format .`: formata o código antes do build.
 - `bash factory/checks.sh`: o comando da fábrica, que roda o build e os testes.
 
