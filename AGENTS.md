@@ -13,13 +13,33 @@ e operações; o comportamento de tela fica no aplicativo.
 ## Estado do projeto
 
 A solução `Irrigacao.slnx` (.NET 10 / C#) tem a API ASP.NET Core em `src/` e os
-projetos de teste em `tests/`. A API ainda não tem nenhuma feature: expõe só
-`/health/live` e `/health/ready`, o tratador único de exceções e a configuração
-obrigatória `Service:Name`, validada na inicialização. As pastas de `src/` seguem
-o Princípio III da constituição: `Program.cs`, `Setup/`, `Features/` (vazia),
-`Domain/` (vazia) e `Infra/` (`Configuration/`, `Errors/`). Além do código, o
-repositório tem a software factory (`.claude/` e `factory/`) e os padrões do
-serviço em `docs/`.
+projetos de teste em `tests/`. A API ainda não tem nenhuma feature: expõe
+`/health/live`, `/health/ready` e o documento OpenAPI em `/openapi/v1.json`, o
+tratador único de exceções e a configuração obrigatória `Service:Name`, validada
+na inicialização. As pastas de `src/` seguem o Princípio III da constituição:
+`Program.cs`, `Setup/` (`ApiConfig`, `OpenApiConfig`), `Features/` (vazia),
+`Domain/` (vazia) e `Infra/`, com os mecanismos técnicos que toda feature usa
+(ADR-0001, `docs/adr/0001-mecanismos-tecnicos-proprios-em-infra.md`):
+
+- `Infra/Mediator/`: `Command`, `Query`, `QueryFilter` (paginação `pagina` e
+  `tamanhoPagina`, padrão 20, máximo 100), `ICommandHandler<>`, `IQueryHandler<>`,
+  `CommandHandler` e `QueryHandler` (com `AddError`), `IMediator`, o controller
+  base `MediatorController` e `AddMediator(assembly)`, que registra os handlers
+  por varredura.
+- `Infra/Results/`: `ResponseResult` e a conversão para HTTP (200, 201 com
+  `Location`, 204, 400, 404, 409), além da validação na fronteira (respostas 400
+  em `ValidationProblemDetails`, chaves em camelCase, mensagens em português).
+- `Infra/Json/`: `ServiceJsonOptions`, a fonte única das opções de
+  `System.Text.Json`, e `JsonTypeAllowList`, a lista fechada de `$type`.
+- `Infra/OpenApi/`: a regra de nomes de schema (`Request.<Feature>.<CasoDeUso>`,
+  `Response.<Feature>.<Variação>`) e o transformador que publica o `[Description]`
+  dos endpoints.
+- `Infra/Versioning/`: versionamento por segmento de URL (`v{version:apiVersion}`).
+- `Infra/Configuration/` e `Infra/Errors/`: as opções do serviço e o tratador de
+  exceções.
+
+Além do código, o repositório tem a software factory (`.claude/` e `factory/`) e
+os padrões do serviço em `docs/`.
 
 O `factory/checks.sh` ainda detecta a stack e, ao achar o `.slnx`, roda
 `dotnet build --nologo -warnaserror` e `dotnet test --nologo --no-build`. Trocar
@@ -32,9 +52,17 @@ protegido (`protected_paths` em `factory/config.json`).
   `.editorconfig` e `.config/dotnet-tools.json` configuram SDK, build e formatação.
 - `src/`: o projeto da API, `src/Irrigacao.Api.csproj`.
 - `tests/Irrigacao.Arquitetura.Tests/`: testes de arquitetura (NetArchTest), do
-  espelhamento de namespace e da ausência de comentários (Roslyn).
+  espelhamento de namespace, da ausência de comentários (Roslyn), de classes
+  agregadoras de handlers e de modelos de resposta fora de `Response/`.
+- `tests/Irrigacao.Infra.Tests/`: testes dos mecanismos de `src/Infra/` sem HTTP
+  (varredura de handlers, `ResponseResult`, paginação, lista de `$type`, nomes de
+  schema).
 - `tests/Irrigacao.Integracao.Tests/`: testes do host HTTP com
   `WebApplicationFactory<Program>`.
+- `tests/Irrigacao.Integracao.Tests/Features/Exemplo/`: a feature de exemplo, só
+  de teste, carregada pelo `ExemploApiFactory`. É a referência de como escrever um
+  caso de uso (`Controller.cs`, `Commands/`, `Queries/`, `Response/`) e não entra
+  no `Irrigacao.Api`.
 
 ## Padrões de arquitetura e código
 

@@ -19,6 +19,7 @@ tabela, evento ou integração nova entra aqui no mesmo pull request.
 |---|---|---|---|
 | `/health/live` | `GET` | público | O orquestrador consulta a rota sem token para saber se o processo está vivo. |
 | `/health/ready` | `GET` | público | O orquestrador consulta a rota sem token para saber se o serviço pode receber tráfego. |
+| `/openapi/v1.json` | `GET` | público | Clientes e gateway leem sem token o contrato publicado da versão 1 (Princípio V). |
 
 ## Referências aprovadas entre features
 
