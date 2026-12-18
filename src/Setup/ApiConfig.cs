@@ -1,5 +1,6 @@
 using Irrigacao.Api.Infra.Configuration;
 using Irrigacao.Api.Infra.Errors;
+using Irrigacao.Api.Infra.Integrations;
 using Irrigacao.Api.Infra.Json;
 using Irrigacao.Api.Infra.Mediator;
 using Irrigacao.Api.Infra.Results;
@@ -23,6 +24,7 @@ public static class ApiConfig
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
         services.AddHealthChecks();
+        services.AddIntegrations();
 
         services.AddControllers().AddServiceJsonOptions().AddBoundaryValidation();
         services.AddMediator(typeof(ApiConfig).Assembly);
