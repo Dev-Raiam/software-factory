@@ -17,9 +17,18 @@ projetos de teste em `tests/`. A API ainda não tem nenhuma feature: expõe só
 `/health/live` e `/health/ready`, o tratador único de exceções e a configuração
 obrigatória `Service:Name`, validada na inicialização. As pastas de `src/` seguem
 o Princípio III da constituição: `Program.cs`, `Setup/`, `Features/` (vazia),
-`Domain/` (vazia) e `Infra/` (`Configuration/`, `Errors/`). Além do código, o
-repositório tem a software factory (`.claude/` e `factory/`) e os padrões do
-serviço em `docs/`.
+`Domain/` (vazia) e `Infra/` (`Configuration/`, `Errors/`, `Integrations/`). Além
+do código, o repositório tem a software factory (`.claude/` e `factory/`) e os
+padrões do serviço em `docs/`.
+
+`src/Infra/Integrations/` tem as interfaces e os clientes HTTP dos contextos que a
+Irrigação só consulta (Automação, Setores, Filtros de retenção e Filtros de
+segurança), com contratos provisórios e o pipeline de resiliência único
+(ADR-0002). Cada um lê a seção `Integrations:<Contexto>` (`BaseUrl` obrigatória,
+`TotalTimeout`, `AttemptTimeout`, `MaxRetryAttempts`, `RetryBaseDelay`), validada
+na inicialização: o serviço não sobe sem as quatro URLs. As URLs provisórias
+locais ficam só em `src/appsettings.Development.json`; em outro ambiente, vêm da
+configuração ou de variáveis de ambiente (`Integrations__Setores__BaseUrl`).
 
 O `factory/checks.sh` ainda detecta a stack e, ao achar o `.slnx`, roda
 `dotnet build --nologo -warnaserror` e `dotnet test --nologo --no-build`. Trocar
@@ -31,10 +40,14 @@ protegido (`protected_paths` em `factory/config.json`).
 - `Irrigacao.slnx`: a solução, na raiz; `global.json`, `Directory.Build.props`,
   `.editorconfig` e `.config/dotnet-tools.json` configuram SDK, build e formatação.
 - `src/`: o projeto da API, `src/Irrigacao.Api.csproj`.
+- `src/Infra/Integrations/`: as integrações com outros contextos, registradas por
+  `AddIntegrations()` em `src/Setup/ApiConfig.cs`; configuração em
+  `Integrations:*`, com as URLs locais em `src/appsettings.Development.json`.
 - `tests/Irrigacao.Arquitetura.Tests/`: testes de arquitetura (NetArchTest), do
   espelhamento de namespace e da ausência de comentários (Roslyn).
 - `tests/Irrigacao.Integracao.Tests/`: testes do host HTTP com
-  `WebApplicationFactory<Program>`.
+  `WebApplicationFactory<Program>`; em `Integrations/`, os testes das integrações
+  e, em `Integrations/Fakes/`, os fakes das quatro interfaces.
 
 ## Padrões de arquitetura e código
 
@@ -61,10 +74,11 @@ Leia antes de especificar, construir, revisar ou aprovar qualquer mudança:
 
 ## Servidor de desenvolvimento
 
-`dotnet run --project src/Irrigacao.Api.csproj --urls http://localhost:<porta>`,
+`ASPNETCORE_ENVIRONMENT=Development dotnet run --project src/Irrigacao.Api.csproj --urls http://localhost:<porta>`,
 por exemplo `--urls http://localhost:5100` (a fábrica reserva portas a partir de
-5100, de 10 em 10, por job). `GET /health/live` responde 200 quando a API está no
-ar.
+5100, de 10 em 10, por job). O ambiente Development carrega as URLs provisórias de
+`src/appsettings.Development.json`; sem elas, o serviço não sobe. `GET
+/health/live` responde 200 quando a API está no ar.
 
 ## Validação
 

@@ -42,4 +42,7 @@ tabela, evento ou integração nova entra aqui no mesmo pull request.
 
 | Sistema | Para quê | Pacote | Falha tratada como |
 |---|---|---|---|
-| — | Nenhuma | — | — |
+| Automação (`IAutomacaoGateway`) | Situação da integração com a automação de cada irrigação (CP03, RN26, RN89). Contrato provisório, sem autenticação de saída (ADR-0002). | `Microsoft.Extensions.Http.Resilience` | "indisponível": nunca um quinto estado nem um estado presumido. |
+| Setores (`ISetoresGateway`) | Vínculos com setores (RN37) e consolidado dos setores, individual ou em lote: métodos de irrigação, setores ativos, vazão e pressão de trabalho (CP04, CP08–CP10, RN60, RN62, RN64–66, RN81). Contrato provisório, sem autenticação de saída (ADR-0002). | `Microsoft.Extensions.Http.Resilience` | Vínculos: "não foi possível verificar", que impede a remoção (RN84, RN89). Consolidado: "indisponível" por irrigação, nunca zero ou vazio. |
+| Filtros de retenção (`IFiltrosRetencaoGateway`) | Vínculos com filtros de retenção (RN37). Contrato provisório, sem autenticação de saída (ADR-0002). | `Microsoft.Extensions.Http.Resilience` | "não foi possível verificar", que impede a remoção (RN84, RN89). |
+| Filtros de segurança (`IFiltrosSegurancaGateway`) | Vínculos com filtros de segurança (RN37). Contrato provisório, sem autenticação de saída (ADR-0002). | `Microsoft.Extensions.Http.Resilience` | "não foi possível verificar", que impede a remoção (RN84, RN89). |

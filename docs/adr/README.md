@@ -6,4 +6,4 @@ os passa a `Aceito` ou `Rejeitado`.
 
 | ADR | Título | Status | Data |
 |---|---|---|---|
-| — | Nenhum ainda | — | — |
+| [ADR-0002](0002-integrar-com-outros-contextos-por-http-resiliente.md) | Integrar com outros contextos por HTTP com resiliência padronizada | Proposto | 18/12/2026 |
