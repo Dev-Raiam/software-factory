@@ -35,6 +35,8 @@ tratador único de exceções e as configurações obrigatórias `Service:Name` 
   `Response.<Feature>.<Variação>`) e o transformador que publica o `[Description]`
   dos endpoints.
 - `Infra/Versioning/`: versionamento por segmento de URL (`v{version:apiVersion}`).
+- `Infra/Integrations/`: as integrações com os contextos que a Irrigação só
+  consulta (ADR-0002), descritas abaixo.
 - `Infra/Configuration/` e `Infra/Errors/`: as opções do serviço, o tratador de
   exceções e o `SqlServerExceptionHandler` (2601/2627 → 409, 547 na remoção → 400).
 - `Infra/Data/` (ADR-0004): o contexto de dados único `IrrigacaoDbContext` (SQL
@@ -50,6 +52,15 @@ tratador único de exceções e as configurações obrigatórias `Service:Name` 
 - `Infra/Tenancy/`: `ITenant` (`ContaId`) e `ICurrentTenant`, a conta atual; até a
   issue #9, `NoCurrentTenant` não devolve conta.
 
+`src/Infra/Integrations/` tem as interfaces e os clientes HTTP dos contextos que a
+Irrigação só consulta (Automação, Setores, Filtros de retenção e Filtros de
+segurança), com contratos provisórios e o pipeline de resiliência único
+(ADR-0002). Cada um lê a seção `Integrations:<Contexto>` (`BaseUrl` obrigatória,
+`TotalTimeout`, `AttemptTimeout`, `MaxRetryAttempts`, `RetryBaseDelay`), validada
+na inicialização: o serviço não sobe sem as quatro URLs. As URLs provisórias
+locais ficam só em `src/appsettings.Development.json`; em outro ambiente, vêm da
+configuração ou de variáveis de ambiente (`Integrations__Setores__BaseUrl`).
+
 Além do código, o repositório tem a software factory (`.claude/` e `factory/`) e
 os padrões do serviço em `docs/`.
 
@@ -63,6 +74,9 @@ protegido (`protected_paths` em `factory/config.json`).
 - `Irrigacao.slnx`: a solução, na raiz; `global.json`, `Directory.Build.props`,
   `.editorconfig` e `.config/dotnet-tools.json` configuram SDK, build e formatação.
 - `src/`: o projeto da API, `src/Irrigacao.Api.csproj`.
+- `src/Infra/Integrations/`: as integrações com outros contextos, registradas por
+  `AddIntegrations()` em `src/Setup/ApiConfig.cs`; configuração em
+  `Integrations:*`, com as URLs locais em `src/appsettings.Development.json`.
 - `tests/Irrigacao.Arquitetura.Tests/`: testes de arquitetura (NetArchTest), do
   espelhamento de namespace, da ausência de comentários (Roslyn), de classes
   agregadoras de handlers, de modelos de resposta fora de `Response/` e de
@@ -74,7 +88,9 @@ protegido (`protected_paths` em `factory/config.json`).
   (`WebApplicationFactory<Program>` com a connection string de teste) e os testes
   de banco (ADR-0003). `Dados/` tem a fixture `BancoDeTestes`, o contexto derivado
   e as entidades e o evento de amostra, só de teste; `Contrato/Snapshots/` tem os
-  snapshots de contrato (`ATUALIZAR_SNAPSHOTS=1` os regrava).
+  snapshots de contrato (`ATUALIZAR_SNAPSHOTS=1` os regrava). Em `Integrations/`,
+  os testes das integrações e, em `Integrations/Fakes/`, os fakes das quatro
+  interfaces.
 - `tests/Irrigacao.Integracao.Tests/Features/Exemplo/`: a feature de exemplo, só
   de teste, carregada pelo `ExemploApiFactory`. É a referência de como escrever um
   caso de uso (`Controller.cs`, `Commands/`, `Queries/`, `Response/`) e não entra
@@ -126,10 +142,12 @@ serviço em execução; remover ou renomear coluna exige duas entregas.
 
 ## Servidor de desenvolvimento
 
-`dotnet run --project src/Irrigacao.Api.csproj --urls http://localhost:<porta>`,
+`ASPNETCORE_ENVIRONMENT=Development dotnet run --project src/Irrigacao.Api.csproj --urls http://localhost:<porta>`,
 por exemplo `--urls http://localhost:5100` (a fábrica reserva portas a partir de
-5100, de 10 em 10, por job), com `ConnectionStrings__Irrigacao` definida. `GET /health/live` responde 200 quando a API está no
-ar.
+5100, de 10 em 10, por job), com `ConnectionStrings__Irrigacao` definida. O
+ambiente Development carrega as URLs provisórias de
+`src/appsettings.Development.json`; sem elas, o serviço não sobe. `GET
+/health/live` responde 200 quando a API está no ar.
 
 ## Validação
 

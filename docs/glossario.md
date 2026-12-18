@@ -34,3 +34,10 @@ Tradução canônica de cada termo entre o domínio (português) e o código té
 | Evento de integração | `IntegrationEvent` | Fato publicado para outros contextos pelo Outbox, com id, momento em UTC e nome de contrato (Princípio VII, ADR-0004). |
 | Locatário | `Tenant` | A conta dona dos dados, identificada por `ContaId`; vem do token (Princípio VI). |
 | Solicitação de criação | `SolicitacaoCriacao` | Evento que pede a outro contexto a inicialização de setores ou filtros (seção 9.1). |
+| Vínculos | `Vinculos` | Registros de outro contexto (setores, filtros de retenção, filtros de segurança) ligados à irrigação (RN37). |
+| Verificação de vínculos | `VerificacaoVinculos` | Resultado da consulta de vínculos a outro contexto: com vínculos, sem vínculos ou não foi possível verificar (RN37, RN84, RN89). |
+| Com vínculos | `ComVinculos` | O contexto consultado confirmou que há vínculos com a irrigação. |
+| Sem vínculos | `SemVinculos` | O contexto consultado confirmou que não há vínculos com a irrigação. |
+| Não foi possível verificar | `NaoVerificado` | O contexto consultado não respondeu de forma válida; impede a remoção (RN84, RN89). |
+| Indisponível | `Indisponivel` | Sem resposta válida do contexto dono da informação; nunca é um estado do domínio (RN26, RN89). |
+| Consolidado dos setores | `ConsolidadoSetores` | Métodos de irrigação, setores ativos, vazão e pressão de trabalho de uma irrigação, calculados pelo contexto Setores (CP04, CP08–CP10, RN81). |

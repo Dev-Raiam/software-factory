@@ -1,4 +1,5 @@
 using Irrigacao.Api.Infra.Data;
+using Irrigacao.Integracao.Tests.Integrations;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
@@ -30,7 +31,7 @@ public sealed class DataServiceCollectionExtensionsTests
     )
     {
         using var factory = new ApiFactory().WithWebHostBuilder(builder =>
-            builder.UseEnvironment(environment)
+            builder.UseEnvironment(environment).UseIntegrationBaseUrls()
         );
         using var scope = factory.Services.CreateScope();
 

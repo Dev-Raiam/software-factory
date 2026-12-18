@@ -1,6 +1,7 @@
 using Irrigacao.Api.Infra.Configuration;
 using Irrigacao.Api.Infra.Data;
 using Irrigacao.Api.Infra.Errors;
+using Irrigacao.Api.Infra.Integrations;
 using Irrigacao.Api.Infra.Json;
 using Irrigacao.Api.Infra.Mediator;
 using Irrigacao.Api.Infra.Outbox;
@@ -26,6 +27,7 @@ public static class ApiConfig
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
         services.AddHealthChecks();
+        services.AddIntegrations();
 
         services.AddIrrigacaoData();
         services.AddOutboxPublisher();
