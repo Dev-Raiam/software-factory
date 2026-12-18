@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechNews</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="titlebar">
+    <span class="titlebar-logo" aria-hidden="true">&lt;/&gt;</span>
+    <span class="titlebar-name">TechNews</span>
+    <span class="titlebar-menu" aria-hidden="true">
+      <span>Arquivo</span>
+      <span>Editar</span>
+      <span>Exibir</span>
+      <span>Ajuda</span>
+    </span>
+  </header>
+
+  <div class="workspace">
+    <nav class="sidebar" aria-label="Categorias">
+      <h2 class="sidebar-header">Explorer</h2>
+      <ul class="category-list">
+        <li><button type="button" class="category" data-categoria="Todas" aria-pressed="true">Todas</button></li>
+        <li><button type="button" class="category" data-categoria="IA" aria-pressed="false">IA</button></li>
+        <li><button type="button" class="category" data-categoria="Desenvolvimento" aria-pressed="false">Desenvolvimento</button></li>
+        <li><button type="button" class="category" data-categoria="Hardware" aria-pressed="false">Hardware</button></li>
+        <li><button type="button" class="category" data-categoria="Segurança" aria-pressed="false">Segurança</button></li>
+        <li><button type="button" class="category" data-categoria="Cloud" aria-pressed="false">Cloud</button></li>
+      </ul>
+    </nav>
+
+    <main class="editor">
+      <div class="tabs">
+        <span class="tab tab-active">noticias.md</span>
+      </div>
+      <div class="editor-content">
+        <h1 class="visually-hidden">Notícias de tecnologia</h1>
+        <p id="mensagem" class="message" role="status">Carregando notícias…</p>
+        <ul id="noticias" class="news-list"></ul>
+      </div>
+    </main>
+  </div>
+
+  <footer class="statusbar">
+    <span id="status">0 notícias · Categoria: Todas</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+[
+  {
+    "titulo": "Novo modelo de IA aberto supera referências em tarefas de raciocínio",
+    "resumo": "Laboratório fictício publica modelo com pesos abertos e licença permissiva para uso comercial.",
+    "categoria": "IA",
+    "data": "2026-12-10",
+    "link": "https://example.com/noticias/modelo-ia-aberto"
+  },
+  {
+    "titulo": "Linguagem de programação ganha gerenciador de pacotes oficial",
+    "resumo": "A nova ferramenta promete builds reproduzíveis e resolução de dependências mais rápida.",
+    "categoria": "Desenvolvimento",
+    "data": "2026-12-15",
+    "link": "https://example.com/noticias/gerenciador-de-pacotes"
+  },
+  {
+    "titulo": "Fabricante anuncia chip de 2 nm para notebooks",
+    "resumo": "Processador promete até 30% mais autonomia de bateria em relação à geração anterior.",
+    "categoria": "Hardware",
+    "data": "2026-11-28",
+    "link": "https://example.com/noticias/chip-2nm"
+  },
+  {
+    "titulo": "Falha crítica em biblioteca de compressão exige atualização imediata",
+    "resumo": "Vulnerabilidade permite execução remota de código; correção já está disponível.",
+    "categoria": "Segurança",
+    "data": "2026-12-17",
+    "link": "https://example.com/noticias/falha-biblioteca-compressao"
+  },
+  {
+    "titulo": "Provedor de nuvem lança região de dados em São Paulo",
+    "resumo": "Nova região reduz a latência para clientes brasileiros e atende requisitos da LGPD.",
+    "categoria": "Cloud",
+    "data": "2026-12-03",
+    "link": "https://example.com/noticias/regiao-sao-paulo"
+  },
+  {
+    "titulo": "Assistentes de código passam a revisar pull requests automaticamente",
+    "resumo": "Pesquisa indica que equipes reduziram o tempo de revisão pela metade.",
+    "categoria": "IA",
+    "data": "2026-11-20",
+    "link": "https://example.com/noticias/assistentes-revisao"
+  },
+  {
+    "titulo": "Framework web adota renderização no servidor por padrão",
+    "resumo": "Versão 5 traz streaming de HTML e menos JavaScript enviado ao navegador.",
+    "categoria": "Desenvolvimento",
+    "data": "2026-12-08",
+    "link": "https://example.com/noticias/framework-ssr"
+  },
+  {
+    "titulo": "Chaves de acesso substituem senhas em grandes serviços",
+    "resumo": "Adoção de passkeys cresce e reduz ataques de phishing, segundo relatório do setor.",
+    "categoria": "Segurança",
+    "data": "2026-11-25",
+    "link": "https://example.com/noticias/passkeys"
+  }
+]
