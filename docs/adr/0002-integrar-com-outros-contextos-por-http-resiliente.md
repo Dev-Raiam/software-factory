@@ -1,6 +1,6 @@
 # ADR-0002: Integrar com outros contextos por HTTP com resiliência padronizada
 
-- **Status**: Proposto
+- **Status**: Aceito
 - **Data**: 18/12/2026
 - **Decisores**: mantenedores do serviço
 - **Relacionado**: Princípios I, II, VIII e IX da constituição; job `factory/005-integrar-com-automa-o` (issue #11); ADR-0001
