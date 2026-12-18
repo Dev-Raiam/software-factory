@@ -1,0 +1,24 @@
+{
+  "id": "3c9a1f2e-5b7d-4e8a-9f10-2b3c4d5e6f70",
+  "identificacao": "Piv\u00F4 central",
+  "estadoCadastral": "Ativa",
+  "situacaoAutomacao": "NaoCredenciada",
+  "acoes": {
+    "alterarIdentificacao": {
+      "disponivel": true,
+      "habilitada": true
+    },
+    "remover": {
+      "disponivel": true,
+      "habilitada": true
+    },
+    "arquivar": {
+      "disponivel": true,
+      "habilitada": true
+    },
+    "restaurar": {
+      "disponivel": false,
+      "habilitada": false
+    }
+  }
+}
