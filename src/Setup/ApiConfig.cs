@@ -1,5 +1,6 @@
 using Irrigacao.Api.Infra.Configuration;
 using Irrigacao.Api.Infra.Errors;
+using Irrigacao.Api.Infra.Integrations;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 namespace Irrigacao.Api.Setup;
@@ -19,6 +20,7 @@ public static class ApiConfig
         services.AddExceptionHandler<GlobalExceptionHandler>();
         services.AddProblemDetails();
         services.AddHealthChecks();
+        services.AddIntegrations();
 
         return services;
     }

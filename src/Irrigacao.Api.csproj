@@ -3,4 +3,7 @@
     <RootNamespace>Irrigacao.Api</RootNamespace>
     <AssemblyName>Irrigacao.Api</AssemblyName>
   </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="10.11.1" />
+  </ItemGroup>
 </Project>
