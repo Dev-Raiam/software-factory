@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Hosting;
 
 namespace Irrigacao.Integracao.Tests;
 
-public sealed class IrrigacoesApiFactory(BancoMigrado banco) : ApiFactory
+public sealed class IrrigacoesApiFactory(BancoDeTestes banco) : ApiFactory
 {
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
