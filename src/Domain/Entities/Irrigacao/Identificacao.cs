@@ -49,7 +49,7 @@ public sealed record Identificacao
     private static bool EhQuebraOuControle(char caractere) =>
         char.IsControl(caractere) || caractere is '\u2028' or '\u2029';
 
-    private static string ChaveDe(string valor)
+    public static string ChaveDe(string valor)
     {
         var semAcentos = new StringBuilder(valor.Length);
         foreach (var caractere in valor.Normalize(NormalizationForm.FormD))
