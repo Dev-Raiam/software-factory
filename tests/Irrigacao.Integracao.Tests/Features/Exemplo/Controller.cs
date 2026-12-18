@@ -2,7 +2,9 @@ using System.ComponentModel;
 using Asp.Versioning;
 using Irrigacao.Api.Infra.Mediator;
 using Irrigacao.Api.Infra.Results;
+using Irrigacao.Api.Infra.Security;
 using Irrigacao.Integracao.Tests.Features.Exemplo.Response;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,6 +13,7 @@ namespace Irrigacao.Integracao.Tests.Features.Exemplo;
 [ApiVersion("1.0")]
 [Route("v{version:apiVersion}/exemplos")]
 [Tags("Exemplos")]
+[Authorize(Policy = Funcionalidades.GerenciarIrrigacoes)]
 public sealed class ExemploController(IMediator mediator) : MediatorController(mediator)
 {
     [HttpPost]

@@ -2,6 +2,7 @@ using System.Net;
 using System.Text.Json;
 using Irrigacao.Api.Infra.Errors;
 using Irrigacao.Api.Infra.Results;
+using Irrigacao.Integracao.Tests.Autenticacao;
 using Irrigacao.Integracao.Tests.Dados;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -127,6 +128,9 @@ public sealed class SqlServerExceptionHandlerTests(BancoDeTestes banco)
                 )
         );
         using var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = Tokens.Bearer(
+            Tokens.Verificado(Guid.NewGuid())
+        );
 
         var response = await client.GetAsync(route);
         return (response, await response.Content.ReadAsStringAsync());

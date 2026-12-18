@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Irrigacao.Integracao.Tests.Autenticacao;
 using Irrigacao.Integracao.Tests.Integrations;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
@@ -30,6 +31,9 @@ public sealed class GlobalExceptionHandlerTests
             );
         });
         using var client = factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = Tokens.Bearer(
+            Tokens.Verificado(Guid.NewGuid())
+        );
 
         using var response = await client.GetAsync(FailingRoute);
         var body = await response.Content.ReadAsStringAsync();
