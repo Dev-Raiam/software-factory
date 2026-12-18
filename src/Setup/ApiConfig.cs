@@ -1,6 +1,10 @@
 using Irrigacao.Api.Infra.Configuration;
 using Irrigacao.Api.Infra.Errors;
 using Irrigacao.Api.Infra.Integrations;
+using Irrigacao.Api.Infra.Json;
+using Irrigacao.Api.Infra.Mediator;
+using Irrigacao.Api.Infra.Results;
+using Irrigacao.Api.Infra.Versioning;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
 namespace Irrigacao.Api.Setup;
@@ -22,6 +26,10 @@ public static class ApiConfig
         services.AddHealthChecks();
         services.AddIntegrations();
 
+        services.AddControllers().AddServiceJsonOptions().AddBoundaryValidation();
+        services.AddMediator(typeof(ApiConfig).Assembly);
+        services.AddUrlSegmentApiVersioning().AddApiDocumentation();
+
         return services;
     }
 
@@ -37,6 +45,9 @@ public static class ApiConfig
                 Predicate = registration => registration.Tags.Contains(ReadyHealthCheckTag),
             }
         );
+
+        app.MapControllers();
+        app.MapApiDocumentation();
 
         return app;
     }

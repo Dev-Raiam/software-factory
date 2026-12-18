@@ -27,6 +27,8 @@ Tradução canônica de cada termo entre o domínio (português) e o código té
 | Última movimentação cadastral | `UltimaMovimentacao` | Data e hora, em UTC, da última inclusão, alteração de identificação, arquivamento ou restauração (CP11, RN52). |
 | Agrupamento | `Agrupamento` | Recentes, Ativas, Arquivadas ou Todas (CP12). |
 | Ordenação | `Ordenacao` | Identificação A-Z ou Z-A, movimentação mais recente ou mais antiga (CP13). |
+| Página | `Pagina` | Número da página pedida numa listagem, a partir de 1; padrão 1 (Princípio IX). |
+| Tamanho da página | `TamanhoPagina` | Quantidade de itens pedida por página numa listagem; padrão 20, máximo 100 (Princípio IX). |
 | Termo de pesquisa | `TermoPesquisa` | Texto pesquisado na identificação e nos métodos (CP14). |
 | Impedimento | `Impedimento` | Condição que impede arquivar ou remover (RN30, RN37–39, RN84, RN89). |
 | Solicitação de criação | `SolicitacaoCriacao` | Evento que pede a outro contexto a inicialização de setores ou filtros (seção 9.1). |
