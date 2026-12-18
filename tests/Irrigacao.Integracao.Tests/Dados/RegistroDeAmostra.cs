@@ -23,5 +23,13 @@ public sealed class RegistroDeAmostra : ITenant
             Nome = nome,
         };
 
+    public static RegistroDeAmostra Reconstruir(Guid id, Guid contaId, string nome) =>
+        new()
+        {
+            Id = id,
+            ContaId = contaId,
+            Nome = nome,
+        };
+
     public void Renomear(string nome) => Nome = nome;
 }

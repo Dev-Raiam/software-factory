@@ -64,6 +64,32 @@ public sealed class IrrigacaoDbContextTenantTests(BancoDeTestes banco)
     }
 
     [Fact]
+    public async Task Registro_de_b_anexado_com_a_conta_de_a_nao_e_alterado()
+    {
+        await using var contexto = banco.CriarContexto(contaA);
+        var forjado = RegistroDeAmostra.Reconstruir(registroDeB.Id, contaA, "Registro de B");
+        contexto.Attach(forjado);
+        forjado.Renomear("Alterado por A");
+
+        await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => contexto.SaveChangesAsync());
+
+        var original = await LerComoDono(registroDeB.Id, contaB);
+        Assert.Equal("Registro de B", original.Nome);
+        Assert.Equal(contaB, original.ContaId);
+    }
+
+    [Fact]
+    public async Task Registro_de_b_anexado_com_a_conta_de_a_nao_e_removido()
+    {
+        await using var contexto = banco.CriarContexto(contaA);
+        contexto.Remove(RegistroDeAmostra.Reconstruir(registroDeB.Id, contaA, "Registro de B"));
+
+        await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() => contexto.SaveChangesAsync());
+
+        Assert.Equal(registroDeB.Id, (await LerComoDono(registroDeB.Id, contaB)).Id);
+    }
+
+    [Fact]
     public async Task Inclusao_como_conta_a_grava_a_conta_de_a()
     {
         var registro = await Incluir(contaA, "Novo de A");

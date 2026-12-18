@@ -2,6 +2,7 @@ using System.Reflection;
 using Irrigacao.Api.Infra.Data.Mappings;
 using Irrigacao.Api.Infra.Tenancy;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 
 namespace Irrigacao.Api.Infra.Data;
 
@@ -17,7 +18,11 @@ public class IrrigacaoDbContext(DbContextOptions options, ICurrentTenant current
     public Guid? CurrentContaId => currentTenant.ContaId;
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) =>
-        optionsBuilder.AddInterceptors(TenantSaveChangesInterceptor.Instance);
+        optionsBuilder
+            .AddInterceptors(TenantSaveChangesInterceptor.Instance)
+            .ConfigureWarnings(warnings =>
+                warnings.Ignore(CoreEventId.SaveChangesFailed, RelationalEventId.CommandError)
+            );
 
     protected sealed override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -48,6 +53,10 @@ public class IrrigacaoDbContext(DbContextOptions options, ICurrentTenant current
     }
 
     private void ApplyTenantFilter<TEntity>(ModelBuilder modelBuilder)
-        where TEntity : class, ITenant =>
-        modelBuilder.Entity<TEntity>().HasQueryFilter(entity => entity.ContaId == CurrentContaId);
+        where TEntity : class, ITenant
+    {
+        var entity = modelBuilder.Entity<TEntity>();
+        entity.HasQueryFilter(tenant => tenant.ContaId == CurrentContaId);
+        entity.Property(nameof(ITenant.ContaId)).IsConcurrencyToken();
+    }
 }
