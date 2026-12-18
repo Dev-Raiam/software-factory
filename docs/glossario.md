@@ -45,3 +45,7 @@ Tradução canônica de cada termo entre o domínio (português) e o código té
 | Não foi possível verificar | `NaoVerificado` | O contexto consultado não respondeu de forma válida; impede a remoção (RN84, RN89). |
 | Indisponível | `Indisponivel` | Sem resposta válida do contexto dono da informação; nunca é um estado do domínio (RN26, RN89). |
 | Consolidado dos setores | `ConsolidadoSetores` | Métodos de irrigação, setores ativos, vazão e pressão de trabalho de uma irrigação, calculados pelo contexto Setores (CP04, CP08–CP10, RN81). |
+| Detalhes | `Detalhes` | Identificação, estado cadastral, situação da automação e ações de uma irrigação (FUN_IRR_DETALHES_IRRIGACAO). |
+| Ação | `Acao` | Operação oferecida nos detalhes da irrigação, com disponibilidade e habilitação (RN10, RN29–30, RN32, RN36). |
+| Disponível | `Disponivel` | A ação é oferecida no estado cadastral atual da irrigação. |
+| Habilitada | `Habilitada` | A ação disponível pode ser executada agora; uma ação indisponível nunca é habilitada. |

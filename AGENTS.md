@@ -13,11 +13,12 @@ e operações; o comportamento de tela fica no aplicativo.
 ## Estado do projeto
 
 A solução `Irrigacao.slnx` (.NET 10 / C#) tem a API ASP.NET Core em `src/` e os
-projetos de teste em `tests/`. A API ainda não tem nenhuma feature: expõe
+projetos de teste em `tests/`. A API expõe as features de `Features/`,
 `/health/live`, `/health/ready` e o documento OpenAPI em `/openapi/v1.json`, o
 tratador único de exceções e as configurações obrigatórias `Service:Name` e
 `ConnectionStrings:Irrigacao`, validadas na inicialização. As pastas de `src/` seguem o Princípio III da constituição:
-`Program.cs`, `Setup/` (`ApiConfig`, `OpenApiConfig`), `Features/` (vazia),
+`Program.cs`, `Setup/` (`ApiConfig`, `OpenApiConfig`), `Features/` (`Features/Irrigacoes/`: `GET v1/irrigacoes/{irrigacaoId}`,
+`ObterIrrigacao`, os detalhes de uma irrigação),
 `Domain/` (o agregado `Irrigacao` em `Domain/Entities/Irrigacao/`, com o objeto de valor
 `Identificacao` e o enum `EstadoCadastral`) e `Infra/`, com os mecanismos técnicos que toda feature usa
 (ADR-0001, `docs/adr/0001-mecanismos-tecnicos-proprios-em-infra.md`):
