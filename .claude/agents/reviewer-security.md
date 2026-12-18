@@ -31,6 +31,12 @@ is in the main checkout; your one file goes there.
 
 ## What to look for
 
+- **Constitution**: Principles VI and VII of `docs/constituicao.md` and its
+  conformance items 6 and 7: JWT and roles on every endpoint, the tenant from
+  the token only, tenant query filters intact, nested resources checked against
+  the route parent, `IgnoreQueryFilters` only with a justified deviation and a
+  test, the `$type` allow-list, explicit CORS origins, no sensitive logging
+  outside Development, no secrets in `appsettings` or seed.
 - **Access control**: every new or changed endpoint, handler or query checks who
   the caller is and that they own what they touch. Database or storage rules
   that open data to the wrong readers.

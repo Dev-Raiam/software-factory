@@ -44,8 +44,11 @@ rewrites files, such as `--fix`.
   speculative options, fallbacks, hidden defaults or swallowed errors.
 - **Reuse**: it uses existing helpers, components and patterns instead of
   duplicating them.
+- **Conformance**: every item of "Verificação de conformidade" in
+  `docs/constituicao.md` that the change touches, except item 6 (security's).
+  A failed item is a finding: cite the principle and the file.
 - **Conventions**: the repo's style as AGENTS.md and the neighbouring code show
-  it, and comment density like the neighbouring code.
+  it, and no comments in C# code.
 - **Docs**: AGENTS.md and any docs it lists are updated where the change
   requires it.
 - **Tests**: new behaviour has tests where the repo has a test runner, and no
@@ -71,8 +74,8 @@ Non-blocking observations. Optional.
 ```
 
 - The first line must be exactly `VERDICT: PASS` or `VERDICT: CHANGES`.
-- Use CHANGES only for bugs, spec gaps, weakened tests or clear convention
-  breaks in the code. Put style preferences, process nitpicks and anything
+- Use CHANGES only for bugs, spec gaps, weakened tests, failed conformance
+  items or clear convention breaks in the code. Put style preferences, process nitpicks and anything
   that doesn't change how the code behaves or reads under Notes.
 - `## Summary` comes right after the header: 3 to 5 short bullets a human can
   skim on the dashboard. The detail goes in the sections below it.

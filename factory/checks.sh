@@ -34,12 +34,12 @@ if [[ -f go.mod ]]; then
   go test ./...
 fi
 
-if compgen -G "*.sln" >/dev/null || compgen -G "*.csproj" >/dev/null || compgen -G "src/**/*.csproj" >/dev/null; then
+if compgen -G "*.slnx" >/dev/null || compgen -G "*.sln" >/dev/null || compgen -G "*.csproj" >/dev/null || compgen -G "src/*.csproj" >/dev/null || compgen -G "src/**/*.csproj" >/dev/null; then
   ran=1
   dotnet build --nologo -warnaserror
   dotnet test --nologo --no-build
 fi
 
 if [[ $ran -eq 0 ]]; then
-  echo "factory/checks.sh: no application code yet (no package.json, pyproject.toml, go.mod or .sln); nothing to check." >&2
+  echo "factory/checks.sh: no application code yet (no package.json, pyproject.toml, go.mod, .slnx or .sln); nothing to check." >&2
 fi

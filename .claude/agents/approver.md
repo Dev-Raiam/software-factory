@@ -50,7 +50,14 @@ ESCALATE if any of them fails, or if the change:
 - migrates a database schema, sends email, writes production data, or adds a
   dependency;
 - rests on a spec Assumption that is really a product or business decision, such
-  as pricing, public copy about the business, or what is free versus paid.
+  as pricing, public copy about the business, or what is free versus paid;
+- adds a reference between features, or touches "Referências aprovadas entre
+  features" in `docs/mapa-do-servico.md` (Principle IV of
+  `docs/constituicao.md`);
+- has a "Desvios justificados" section in build.md, or ignores a tenant query
+  filter;
+- makes an incompatible HTTP contract change or adds a route version;
+- adds or changes an ADR in `docs/adr/` (a person accepts or rejects it).
 
 Tailor these lists to the project: what must a human always see here?
 

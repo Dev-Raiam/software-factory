@@ -27,6 +27,12 @@ that, scoped so it can land as one small pull request.
 
 ## Decide
 
+This project is a .NET API service built to the standards in
+`docs/constituicao.md`. A request that can only be built by breaking a
+principle marked NÃO NEGOCIÁVEL there, or by reading or writing another
+service's data (Principle I), is not buildable as asked: rescope it so it fits,
+or REJECT it and say which principle it breaks.
+
 - **ACCEPT** when the request is clear, fits the project, and can be built and
   reviewed as one pull request. If it is too big, accept a smaller first slice
   that is useful on its own, and say what you left out. If it is vague but the
@@ -44,8 +50,9 @@ For ACCEPT, rate:
   `medium` (several files or behaviours, or shared code), `high` (data,
   money, auth, migrations, concurrency, or anything hard to undo).
 - **Surfaces**: `ui` if a user will see the change on a page or screen,
-  `security` if it touches auth, permissions, user input reaching queries,
-  shells or HTML, secrets, or payments. Both, or `none`.
+  `security` if it touches auth, permissions, tenant isolation, user input
+  reaching queries, shells or HTML, secrets, or payments (Principle VI of
+  `docs/constituicao.md`). Both, or `none`.
 
 ## Write intake.md
 

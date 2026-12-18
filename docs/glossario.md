@@ -1,0 +1,32 @@
+# Glossário
+
+Tradução canônica de cada termo entre o domínio (português) e o código técnico (inglês)
+(`docs/constituicao.md`, Princípio XI). Um termo novo entra aqui no pull request que o introduz.
+
+| Termo do domínio (pt-BR) | Nome no código técnico (en) | Definição |
+|---|---|---|
+| Irrigação | `Irrigacao` | Sistema de irrigação cadastrado na conta; agregado raiz do serviço (PRD-IRR-0001). |
+| Conta | `Conta` | Conta selecionada que isola dados e operações (RN01); vem do token. |
+| Identificação | `Identificacao` | Nome da irrigação, único na conta (CP01, RN06–09). |
+| Estado cadastral | `EstadoCadastral` | Ativa ou Arquivada (CP02, RN24). |
+| Ativa | `Ativa` | Estado cadastral inicial e de uso operacional. |
+| Arquivada | `Arquivada` | Estado cadastral que restringe o uso operacional dos vinculados (RN34). |
+| Situação da integração com a automação | `SituacaoAutomacao` | Obtida do contexto Automação (CP03, RN26). |
+| Não credenciada | `NaoCredenciada` | Processo de credenciamento não iniciado. |
+| Aguardando credenciamento | `AguardandoCredenciamento` | Processo iniciado e não concluído. |
+| Credenciada | `Credenciada` | Credenciamento concluído e vigente. |
+| Descredenciada | `Descredenciada` | Credenciamento anterior encerrado. |
+| Métodos de irrigação | `MetodosIrrigacao` | Métodos consolidados dos setores vinculados (CP04, RN60). |
+| Setor | `Setor` | Registro do contexto Setores vinculado à irrigação. |
+| Filtro de retenção | `FiltroRetencao` | Registro do contexto Filtros de retenção (CP05). |
+| Filtro de segurança | `FiltroSeguranca` | Registro do contexto Filtros de segurança (CP06). |
+| Quantidade de inicialização | `QuantidadeInicializacao` | Quantidade inicial de setores ou filtros informada na inclusão (CP05–07). |
+| Setores ativos | `SetoresAtivos` | Quantidade de setores ativos vinculados (CP08, RN62). |
+| Vazão de trabalho | `VazaoTrabalho` | Maior vazão válida dos setores, em m³/h (CP09, RN64). |
+| Pressão de trabalho | `PressaoTrabalho` | Maior pressão válida dos setores, em kgf/cm² (CP10, RN65). |
+| Última movimentação cadastral | `UltimaMovimentacao` | Data e hora, em UTC, da última inclusão, alteração de identificação, arquivamento ou restauração (CP11, RN52). |
+| Agrupamento | `Agrupamento` | Recentes, Ativas, Arquivadas ou Todas (CP12). |
+| Ordenação | `Ordenacao` | Identificação A-Z ou Z-A, movimentação mais recente ou mais antiga (CP13). |
+| Termo de pesquisa | `TermoPesquisa` | Texto pesquisado na identificação e nos métodos (CP14). |
+| Impedimento | `Impedimento` | Condição que impede arquivar ou remover (RN30, RN37–39, RN84, RN89). |
+| Solicitação de criação | `SolicitacaoCriacao` | Evento que pede a outro contexto a inicialização de setores ou filtros (seção 9.1). |

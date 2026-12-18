@@ -2,12 +2,35 @@
 
 Repositório: https://github.com/Dev-Raiam/software-factory (branch padrão `main`).
 
+## Objetivo
+
+API .NET `Irrigacao.Api`, do contexto de negócio Irrigação, especificada no
+`docs/prd/PRD-IRR-0001_Proposta-Formalizacao-D193.md`. O trabalho está dividido
+nas issues #7 a #20; a ordem, as dependências e a rastreabilidade de cada FUN e
+RN estão em `docs/plano-irrigacao.md`. A API cobre as regras com efeito em dados
+e operações; o comportamento de tela fica no aplicativo.
+
 ## Estado do projeto
 
-O repositório ainda não tem código de aplicação. Por enquanto ele contém só a
-software factory (`.claude/` e `factory/`). Quando o projeto ganhar uma stack,
+O repositório ainda não tem código de aplicação. Por enquanto ele contém a
+software factory (`.claude/` e `factory/`) e os padrões do serviço em `docs/`.
+A stack é .NET 10 / C#, um serviço de API ASP.NET Core. Quando o código existir,
 atualize as seções abaixo e troque a detecção automática de `factory/checks.sh`
 pelos comandos explícitos.
+
+## Padrões de arquitetura e código
+
+Leia antes de especificar, construir, revisar ou aprovar qualquer mudança:
+
+- `docs/constituicao.md`: os princípios obrigatórios (estrutura por feature, um
+  caso de uso por arquivo, features isoladas, contrato HTTP, segurança e
+  isolamento por locatário, dados e eventos, testes, idioma dos nomes, sem
+  comentários em código) e a verificação de conformidade que os revisores
+  aplicam. A fábrica não altera esse arquivo: emendas são de uma pessoa.
+- `docs/mapa-do-servico.md`: features, dados, eventos e integrações do serviço.
+  Toda mudança que cria um desses itens o registra ali.
+- `docs/glossario.md`: a tradução canônica de cada termo do domínio.
+- `docs/adr/`: decisões de arquitetura (ADRs), no modelo `docs/adr/template.md`.
 
 ## Setup de um checkout novo
 

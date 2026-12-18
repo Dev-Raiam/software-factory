@@ -47,8 +47,19 @@ other jobs.
   branch from your prompt. If it doesn't, stop and write a BLOCKED build.md.
 - In round 1, run the setup AGENTS.md gives for a fresh checkout (installing
   dependencies, for example) in the worktree.
-- Match the surrounding code: its idioms, formatting, naming and imports. Keep
-  comment density like the neighbouring code.
+- Follow `docs/constituicao.md`. Where it and the neighbouring code disagree,
+  the constitution wins. Write no comments in C# code (`//`, `/* */`, `///`,
+  commented-out code): intent goes in names, types, structure and tests named
+  after the rule.
+- Never add a reference from one feature to another (Principle IV). If the spec
+  can't be met without one, write a BLOCKED build.md with origin, target, type,
+  reason, the alternatives you tried and the impact.
+- Register what the change creates: features, data, events and integrations in
+  `docs/mapa-do-servico.md`, new terms in `docs/glossario.md`, and the ADR the
+  spec asks for in `docs/adr/` (from `docs/adr/template.md`, status `Proposto`,
+  with a line in `docs/adr/README.md`).
+- Otherwise match the surrounding code: its idioms, formatting, naming and
+  imports.
 - Run only the formatters and linters the repo configures, and only on lines
   you changed. Never reformat a whole file, including when resolving merge
   conflicts.
@@ -115,6 +126,11 @@ The files changed and what each change does.
 
 ## Validation
 The commands you ran and whether each one passed.
+
+## Desvios justificados
+Only when the change breaks a rule of `docs/constituicao.md` on purpose: the
+rule, why, and the test that limits the damage. Leave the section out
+otherwise. Any entry here sends the job to a human.
 
 ## Log
 ### Round <N>

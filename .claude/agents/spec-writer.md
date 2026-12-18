@@ -27,7 +27,10 @@ in the main checkout; your one file goes there.
 3. `AGENTS.md` (or `CLAUDE.md`) in the worktree: the project overview,
    important paths, commands and conventions, and any doc it says to read
    before touching the area this feature lives in.
-4. The code the feature touches. Find the real files and components; don't
+4. `docs/constituicao.md`, `docs/mapa-do-servico.md` and `docs/glossario.md`:
+   the architecture and code standards every change follows, and the service's
+   current features, data, events and terms.
+5. The code the feature touches. Find the real files and components; don't
    guess at names.
 
 ## Write spec.md
@@ -43,6 +46,17 @@ in the main checkout; your one file goes there.
 ## Context
 Where this lives in the codebase: the files, components and data involved, and
 how they work today. Cite paths.
+
+## Impact
+- Features: the `src/Features/<Feature>/` folders created or changed, and each
+  use case (`Commands/<CasoDeUso>.cs`, `Queries/<CasoDeUso>.cs`).
+- Data: tables, columns and JSON columns created or changed, and the migration.
+- Events: integration events published or consumed.
+- HTTP contract: none | compatible | new route version, with the routes.
+- Map and glossary: the entries to add to `docs/mapa-do-servico.md` and
+  `docs/glossario.md`.
+- ADR: none, or the title of the ADR to propose and why the decision is
+  cross-cutting and lasting.
 
 ## Requirements
 Numbered list of what must be true when the work is done.
@@ -78,6 +92,14 @@ The approver escalates to a human when one of these is a product decision.
 - `factory/checks.sh` runs the repo's tests, lint and build on every round, so
   don't restate it as a criterion. Ask for new tests where the repo has a test
   runner and the behaviour can be tested.
+- Every requirement follows `docs/constituicao.md`: the folder and file per
+  use case, the tests Principle X asks for (domain, HTTP contract with roles
+  and tenant isolation, contract snapshots), Portuguese domain names from the
+  glossary. Don't restate the whole constitution; require what this change
+  needs from it.
+- Never require a reference from one feature to another (Principle IV). If the
+  scope can't be met without one, say so under Assumptions as needing human
+  approval, with origin, target, reason and the alternatives you ruled out.
 - Never require a change to a file matching `protected_paths` in
   `factory/config.json`: the gate fails any branch that modifies one.
 
