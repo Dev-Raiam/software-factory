@@ -24,6 +24,16 @@ public sealed class GlobalExceptionHandlerTests
         await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
         {
             builder.UseEnvironment(environment);
+            builder.UseSetting("Integrations:Automacao:BaseUrl", "http://automacao.teste");
+            builder.UseSetting("Integrations:Setores:BaseUrl", "http://setores.teste");
+            builder.UseSetting(
+                "Integrations:FiltrosRetencao:BaseUrl",
+                "http://filtros-retencao.teste"
+            );
+            builder.UseSetting(
+                "Integrations:FiltrosSeguranca:BaseUrl",
+                "http://filtros-seguranca.teste"
+            );
             builder.ConfigureServices(services =>
                 services.AddSingleton<IStartupFilter, FailingRouteStartupFilter>()
             );
