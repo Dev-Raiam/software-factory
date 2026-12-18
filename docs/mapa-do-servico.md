@@ -26,12 +26,14 @@ tabela, evento ou integração nova entra aqui no mesmo pull request.
 <!-- Princípio IV. Só uma pessoa adiciona linhas aqui; uma referência que não esteja aqui é violação. -->
 | Data | Origem → Destino | Aprovado por | Motivo |
 |---|---|---|---|
-| — | Nenhuma | — | — |
+| Transporte de eventos de integração (broker pendente) | Publicar os eventos do Outbox para os outros contextos (ADR-0004) | Nenhum: implementação de log (`LogOutboxTransport`) até a escolha do broker | Falha do envio mantém o evento pendente e é retentada com backoff exponencial (5 s, dobrando até 5 min) |
 
 ## Dados próprios
 
 <!-- Schemas e tabelas de que o serviço é dono. -->
-- Nenhum ainda.
+| Tabela | Conteúdo | Escrita por |
+|---|---|---|
+| `dbo.OutboxMessages` | Eventos de integração pendentes e publicados, do próprio serviço (ADR-0004). | Só `IUnitOfWork.Commit` grava novas linhas; o publicador do Outbox marca tentativas e publicação. |
 
 ## Eventos
 

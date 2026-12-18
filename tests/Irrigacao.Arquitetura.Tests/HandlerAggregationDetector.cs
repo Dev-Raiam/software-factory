@@ -87,5 +87,5 @@ internal static class HandlerAggregationDetector
         );
 
     private static string TypeName(Type type) =>
-        type.IsGenericType ? type.Name[..type.Name.IndexOf('`')] : type.Name;
+        type.Name.IndexOf('`') is var arityStart and >= 0 ? type.Name[..arityStart] : type.Name;
 }

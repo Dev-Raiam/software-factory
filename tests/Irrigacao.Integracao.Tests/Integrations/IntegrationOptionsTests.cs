@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.Options;
 
 namespace Irrigacao.Integracao.Tests.Integrations;
@@ -9,7 +8,7 @@ public sealed class IntegrationOptionsTests
     [Fact]
     public void Host_nao_inicia_sem_url_base_de_setores()
     {
-        using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        using var factory = new ApiFactory().WithWebHostBuilder(builder =>
             builder.UseSetting("Integrations:Setores:BaseUrl", string.Empty)
         );
 
@@ -30,7 +29,7 @@ public sealed class IntegrationOptionsTests
     [InlineData("Integrations:FiltrosSeguranca:AttemptTimeout", "00:00:00")]
     public void Host_nao_inicia_com_configuracao_de_integracao_invalida(string key, string value)
     {
-        using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        using var factory = new ApiFactory().WithWebHostBuilder(builder =>
             builder.UseSetting(key, value)
         );
 

@@ -4,7 +4,6 @@ using Irrigacao.Integracao.Tests.Integrations;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Extensions.DependencyInjection;
 
 namespace Irrigacao.Integracao.Tests;
@@ -22,7 +21,7 @@ public sealed class GlobalExceptionHandlerTests
         string environment
     )
     {
-        await using var factory = new WebApplicationFactory<Program>().WithWebHostBuilder(builder =>
+        await using var factory = new ApiFactory().WithWebHostBuilder(builder =>
         {
             builder.UseEnvironment(environment);
             builder.UseIntegrationBaseUrls();
