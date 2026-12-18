@@ -15,7 +15,7 @@ public static class OpenApiConfig
 
     public static WebApplication MapApiDocumentation(this WebApplication app)
     {
-        app.MapOpenApi().WithDocumentPerVersion();
+        app.MapOpenApi().WithDocumentPerVersion().AllowAnonymous();
 
         return app;
     }

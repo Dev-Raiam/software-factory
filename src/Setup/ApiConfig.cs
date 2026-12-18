@@ -6,6 +6,7 @@ using Irrigacao.Api.Infra.Json;
 using Irrigacao.Api.Infra.Mediator;
 using Irrigacao.Api.Infra.Outbox;
 using Irrigacao.Api.Infra.Results;
+using Irrigacao.Api.Infra.Security;
 using Irrigacao.Api.Infra.Versioning;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 
@@ -29,6 +30,7 @@ public static class ApiConfig
         services.AddHealthChecks();
         services.AddIntegrations();
 
+        services.AddSecurity();
         services.AddIrrigacaoData();
         services.AddOutboxPublisher();
 
@@ -42,15 +44,20 @@ public static class ApiConfig
     public static WebApplication UseApiPipeline(this WebApplication app)
     {
         app.UseExceptionHandler();
+        app.UseCors();
+        app.UseAuthentication();
+        app.UseAuthorization();
 
-        app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false });
+        app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => false })
+            .AllowAnonymous();
         app.MapHealthChecks(
-            "/health/ready",
-            new HealthCheckOptions
-            {
-                Predicate = registration => registration.Tags.Contains(ReadyHealthCheckTag),
-            }
-        );
+                "/health/ready",
+                new HealthCheckOptions
+                {
+                    Predicate = registration => registration.Tags.Contains(ReadyHealthCheckTag),
+                }
+            )
+            .AllowAnonymous();
 
         app.MapControllers();
         app.MapApiDocumentation();
