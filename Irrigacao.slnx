@@ -4,6 +4,7 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Irrigacao.Arquitetura.Tests/Irrigacao.Arquitetura.Tests.csproj" />
+    <Project Path="tests/Irrigacao.Dominio.Tests/Irrigacao.Dominio.Tests.csproj" />
     <Project Path="tests/Irrigacao.Infra.Tests/Irrigacao.Infra.Tests.csproj" />
     <Project Path="tests/Irrigacao.Integracao.Tests/Irrigacao.Integracao.Tests.csproj" />
   </Folder>
