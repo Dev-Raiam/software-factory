@@ -32,6 +32,9 @@ Tradução canônica de cada termo entre o domínio (português) e o código té
 | Termo de pesquisa | `TermoPesquisa` | Texto pesquisado na identificação e nos métodos (CP14). |
 | Impedimento | `Impedimento` | Condição que impede arquivar ou remover (RN30, RN37–39, RN84, RN89). |
 | Evento de integração | `IntegrationEvent` | Fato publicado para outros contextos pelo Outbox, com id, momento em UTC e nome de contrato (Princípio VII, ADR-0004). |
+| Usuário | `User` | Pessoa autenticada pelo token JWT; dele vêm a conta atual e as permissões (Princípio VI). |
+| Funcionalidade (FUN) | `Funcionalidade` | Funcionalidade do aplicativo identificada por um código `FUN_IRR_*` (PRD-IRR-0001, seção 5); cada uma tem a política de autorização de mesmo nome. |
+| Permissão | `Permissoes` | Código de funcionalidade concedido ao usuário e levado no token; o endpoint exige a permissão da sua funcionalidade. |
 | Locatário | `Tenant` | A conta dona dos dados, identificada por `ContaId`; vem do token (Princípio VI). |
 | Solicitação de criação | `SolicitacaoCriacao` | Evento que pede a outro contexto a inicialização de setores ou filtros (seção 9.1). |
 | Vínculos | `Vinculos` | Registros de outro contexto (setores, filtros de retenção, filtros de segurança) ligados à irrigação (RN37). |

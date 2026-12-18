@@ -49,8 +49,16 @@ tratador único de exceções e as configurações obrigatórias `Service:Name` 
 - `Infra/Outbox/`: a tabela `dbo.OutboxMessages`, o publicador em segundo plano
   (backoff exponencial) e `IOutboxTransport`, com a implementação de log até a
   escolha do broker.
-- `Infra/Tenancy/`: `ITenant` (`ContaId`) e `ICurrentTenant`, a conta atual; até a
-  issue #9, `NoCurrentTenant` não devolve conta.
+- `Infra/Tenancy/`: `ITenant` (`ContaId`) e `ICurrentTenant`, a conta atual, que
+  vem do token da requisição (`UserCurrentTenant`); fora de uma requisição HTTP
+  autenticada, não há conta.
+- `Infra/Security/`: autenticação JWT bearer (`AddSecurity()`), a política global
+  (usuário autenticado com `email_verified` verdadeiro), uma política por
+  funcionalidade (`Funcionalidades`, o nome da política é o código FUN), `IUser`
+  (conta lida do token), as opções `ClaimTypesOptions` com os nomes das claims e o
+  CORS por lista explícita de origens. Toda ação de controller declara
+  `[Authorize(Policy = Funcionalidades.<Fun>)]` ou `[AllowAnonymous]` (teste de
+  arquitetura); `/health/*` e `/openapi/v1.json` são anônimos.
 
 `src/Infra/Integrations/` tem as interfaces e os clientes HTTP dos contextos que a
 Irrigação só consulta (Automação, Setores, Filtros de retenção e Filtros de
@@ -79,8 +87,8 @@ protegido (`protected_paths` em `factory/config.json`).
   `Integrations:*`, com as URLs locais em `src/appsettings.Development.json`.
 - `tests/Irrigacao.Arquitetura.Tests/`: testes de arquitetura (NetArchTest), do
   espelhamento de namespace, da ausência de comentários (Roslyn), de classes
-  agregadoras de handlers, de modelos de resposta fora de `Response/` e de
-  controllers que usam o contexto de dados.
+  agregadoras de handlers, de modelos de resposta fora de `Response/`, de
+  controllers que usam o contexto de dados e de ações sem política de autorização.
 - `tests/Irrigacao.Infra.Tests/`: testes dos mecanismos de `src/Infra/` sem HTTP
   (varredura de handlers, `ResponseResult`, paginação, lista de `$type`, nomes de
   schema).
@@ -91,10 +99,15 @@ protegido (`protected_paths` em `factory/config.json`).
   snapshots de contrato (`ATUALIZAR_SNAPSHOTS=1` os regrava). Em `Integrations/`,
   os testes das integrações e, em `Integrations/Fakes/`, os fakes das quatro
   interfaces.
+  `Autenticacao/` tem o emissor de tokens de teste (`Tokens`, chave gerada na
+  execução) e os testes de 401/403, políticas, CORS e isolamento por conta.
 - `tests/Irrigacao.Integracao.Tests/Features/Exemplo/`: a feature de exemplo, só
   de teste, carregada pelo `ExemploApiFactory`. É a referência de como escrever um
   caso de uso (`Controller.cs`, `Commands/`, `Queries/`, `Response/`) e não entra
   no `Irrigacao.Api`.
+- `tests/Irrigacao.Integracao.Tests/Features/RegistroDeAmostra/`: feature só de
+  teste que grava e lê `RegistroDeAmostra` no `BancoDeTestes` pela conta do token,
+  carregada pelo `RegistroDeAmostraApiFactory`.
 
 ## Padrões de arquitetura e código
 
@@ -124,6 +137,15 @@ Leia antes de especificar, construir, revisar ou aprovar qualquer mudança:
     `Server=(localdb)\MSSQLLocalDB;Database=IrrigacaoDev;Integrated Security=true;TrustServerCertificate=true`.
   - `IRRIGACAO_TESTS_SQLSERVER` (opcional): a connection string do servidor dos
     testes; sem ela, os testes usam o LocalDB.
+  - `Authentication__Schemes__Bearer__*`: a validação do JWT, na seção padrão do
+    `AddJwtBearer` (`Authority`, `ValidIssuer`, `ValidAudiences__0`,
+    `SigningKeys__0__Issuer`, `SigningKeys__0__Value`). Nunca é versionada; sem
+    ela, todo token é rejeitado.
+  - `Security__ClaimTypes__ContaId` e `Security__ClaimTypes__Permissoes`: os nomes
+    das claims de conta e de permissões, provisórios (padrões `conta_id` e
+    `permissoes`).
+  - `Cors__AllowedOrigins__<n>`: as origens permitidas no CORS; sem a lista,
+    nenhuma origem é permitida.
 
 ### Migrações
 
