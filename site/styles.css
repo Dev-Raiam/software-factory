@@ -71,7 +71,7 @@ body {
 .titlebar-menu {
   display: flex;
   gap: 12px;
-  color: var(--text-muted);
+  color: var(--text);
 }
 
 /* Área de trabalho */
