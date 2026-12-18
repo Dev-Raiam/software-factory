@@ -1,0 +1,15 @@
+{
+  "type": "EVT_IRR_AMOSTRA_CRIACAO",
+  "payload": {
+    "amostraId": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+    "registradaEm": "2026-03-01T12:30:15\u002B00:00",
+    "vazao": 12.75,
+    "situacao": 2,
+    "detalhe": {
+      "nome": "Piv\u00F4 central",
+      "quantidade": 3
+    },
+    "id": "6f1c2b7e-3d4a-4b8e-9c1f-2a3b4c5d6e7f",
+    "occurredAt": "2026-03-01T12:30:15\u002B00:00"
+  }
+}
