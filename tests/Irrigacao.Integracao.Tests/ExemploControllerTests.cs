@@ -2,6 +2,8 @@ using System.Net;
 using System.Net.Http.Json;
 using System.Text;
 using System.Text.Json;
+using Irrigacao.Api.Infra.Security;
+using Irrigacao.Integracao.Tests.Autenticacao;
 using Irrigacao.Integracao.Tests.Features.Exemplo;
 using Irrigacao.Integracao.Tests.Features.Exemplo.Response;
 
@@ -18,6 +20,9 @@ public sealed class ExemploControllerTests : IAsyncLifetime
     public Task InitializeAsync()
     {
         client = factory.CreateClient();
+        client.DefaultRequestHeaders.Authorization = Tokens.Bearer(
+            Tokens.Verificado(Guid.NewGuid(), Funcionalidades.GerenciarIrrigacoes)
+        );
         return Task.CompletedTask;
     }
 

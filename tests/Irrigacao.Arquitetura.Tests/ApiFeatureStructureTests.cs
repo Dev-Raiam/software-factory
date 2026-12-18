@@ -39,4 +39,15 @@ public sealed class ApiFeatureStructureTests
             $"Controllers não acessam o contexto de dados nem o IUnitOfWork (Princípio III):{Environment.NewLine}{string.Join(Environment.NewLine, violations)}"
         );
     }
+
+    [Fact]
+    public void Toda_acao_de_controller_declara_uma_politica()
+    {
+        var violations = ControllerAuthorizationDetector.FindViolations(ApiAssembly.GetTypes());
+
+        Assert.True(
+            violations.Count == 0,
+            $"Toda ação declara [Authorize(Policy = ...)] de uma funcionalidade ou [AllowAnonymous] (Princípio VI):{Environment.NewLine}{string.Join(Environment.NewLine, violations)}"
+        );
+    }
 }
