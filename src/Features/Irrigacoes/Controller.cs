@@ -67,4 +67,36 @@ public sealed class IrrigacoesController(IMediator mediator) : MediatorControlle
         ResponseResult.ProblemJsonMediaType
     )]
     public Task<IActionResult> Obter([FromRoute] ObterIrrigacao request) => Send(request);
+
+    [HttpPut("{irrigacaoId:Guid}/identificacao")]
+    [Authorize(Policy = Funcionalidades.AlterarIdentificacao)]
+    [Description(
+        "Altera a identificação de uma irrigação da conta, ativa ou arquivada, mantendo-a única na conta."
+    )]
+    [ProducesResponseType<Resumo>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ValidationProblemDetails>(
+        StatusCodes.Status400BadRequest,
+        ResponseResult.ProblemJsonMediaType
+    )]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<ProblemDetails>(
+        StatusCodes.Status404NotFound,
+        ResponseResult.ProblemJsonMediaType
+    )]
+    [ProducesResponseType<ProblemDetails>(
+        StatusCodes.Status409Conflict,
+        ResponseResult.ProblemJsonMediaType
+    )]
+    public Task<IActionResult> AlterarIdentificacao(
+        [FromRoute] Guid irrigacaoId,
+        [FromBody] AlterarIdentificacao request
+    ) =>
+        Send(
+            new AlterarIdentificacao
+            {
+                IrrigacaoId = irrigacaoId,
+                Identificacao = request.Identificacao,
+            }
+        );
 }
