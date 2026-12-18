@@ -10,7 +10,7 @@ tabela, evento ou integração nova entra aqui no mesmo pull request.
      "público" só com justificativa. -->
 | Feature | Rota base | Versão | Acesso | Agregado principal |
 |---|---|---|---|---|
-| — | Nenhuma ainda | — | — | — |
+| `Irrigacoes` | `v1/irrigacoes` (`GET` listagem por agrupamento, ordenação e termo; `GET existencia`) | 1 | FUN (`FUN_IRR_GERENCIAR_IRRIGACOES`) | `Irrigacao` |
 
 ## Endpoints técnicos públicos
 
