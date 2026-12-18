@@ -12,6 +12,7 @@
   --accent: #3794ff;
   --link: #4fc1ff;
   --border: #3c3c3c;
+  --logo-purple: #b180d7;
   --font-ui: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --font-mono: Consolas, "Cascadia Code", "Courier New", monospace;
 }
@@ -58,9 +59,11 @@ body {
 }
 
 .titlebar-logo {
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-weight: bold;
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--logo-purple);
 }
 
 .titlebar-name {
