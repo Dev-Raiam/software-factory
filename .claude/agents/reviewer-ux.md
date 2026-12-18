@@ -47,10 +47,7 @@ never kill by process name.
 - The flow does what the spec promises, with no dead ends.
 - Loading, empty and error states exist and say something useful.
 - Each kind of user the change affects (signed out, signed in, different roles)
-  gets a sensible path, following the patterns the app already uses. Here the
-  main user is an anonymous reader skimming tech news, often on a phone, who
-  wants to find, read and share an article fast; editors who publish content
-  come second.
+  gets a sensible path, following the patterns the app already uses.
 - The copy is short, plain and consistent with the rest of the app.
 - Accessibility: real buttons and links, labels, focus order, keyboard use, and
   alt text.

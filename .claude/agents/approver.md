@@ -50,11 +50,7 @@ ESCALATE if any of them fails, or if the change:
 - migrates a database schema, sends email, writes production data, or adds a
   dependency;
 - rests on a spec Assumption that is really a product or business decision, such
-  as pricing, public copy about the business, or what is free versus paid;
-- publishes or changes news content itself, or adds a news source, feed or
-  scraper (licensing and accuracy are a human call);
-- adds ads, analytics, tracking or cookies, or changes SEO and sharing metadata
-  site-wide.
+  as pricing, public copy about the business, or what is free versus paid.
 
 Tailor these lists to the project: what must a human always see here?
 
