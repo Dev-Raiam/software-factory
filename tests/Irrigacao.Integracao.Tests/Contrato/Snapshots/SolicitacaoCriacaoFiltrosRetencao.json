@@ -1,0 +1,10 @@
+{
+  "type": "EVT_IRR_SOLICITACAO_CRIACAO_FILTROS_RETENCAO",
+  "payload": {
+    "irrigacaoId": "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d",
+    "contaId": "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+    "quantidade": 2,
+    "id": "6f1c2b7e-3d4a-4b8e-9c1f-2a3b4c5d6e7f",
+    "occurredAt": "2026-03-01T12:30:15\u002B00:00"
+  }
+}
