@@ -10,7 +10,7 @@ tabela, evento ou integração nova entra aqui no mesmo pull request.
      "público" só com justificativa. -->
 | Feature | Rota base | Versão | Acesso | Agregado principal |
 |---|---|---|---|---|
-| `Irrigacoes` | `v1/irrigacoes` (`GET` listagem por agrupamento, ordenação e termo; `GET existencia`) | 1 | FUN (`FUN_IRR_GERENCIAR_IRRIGACOES`) | `Irrigacao` |
+| `Irrigacoes` | `v1/irrigacoes` (`GET` listagem por agrupamento, ordenação e termo; `GET existencia`; `POST` inclusão) | 1 | FUN (`FUN_IRR_GERENCIAR_IRRIGACOES` nos `GET`, `FUN_IRR_ADICIONAR_IRRIGACAO` no `POST`) | `Irrigacao` |
 
 ## Endpoints técnicos públicos
 
@@ -40,7 +40,9 @@ tabela, evento ou integração nova entra aqui no mesmo pull request.
 
 | Evento | Direção | Publicado por / consumido por | Leitor do outro lado |
 |---|---|---|---|
-| — | Nenhum | — | — |
+| `EVT_IRR_SOLICITACAO_CRIACAO_SETORES` | Publicado | `Irrigacoes` / `AdicionarIrrigacao`, quando a quantidade de setores é maior que zero | Setores |
+| `EVT_IRR_SOLICITACAO_CRIACAO_FILTROS_RETENCAO` | Publicado | `Irrigacoes` / `AdicionarIrrigacao`, quando a quantidade de filtros de retenção é maior que zero | Filtros de retenção |
+| `EVT_IRR_SOLICITACAO_CRIACAO_FILTROS_SEGURANCA` | Publicado | `Irrigacoes` / `AdicionarIrrigacao`, quando a quantidade de filtros de segurança é maior que zero | Filtros de segurança |
 
 ## Integrações externas
 

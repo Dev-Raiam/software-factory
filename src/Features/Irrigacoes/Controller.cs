@@ -37,4 +37,22 @@ public sealed class IrrigacoesController(IMediator mediator) : MediatorControlle
     [ProducesResponseType(StatusCodes.Status403Forbidden)]
     public Task<IActionResult> ObterIrrigacoes([FromQuery] ObterIrrigacoes request) =>
         Send(request);
+
+    [HttpPost]
+    [Authorize(Policy = Funcionalidades.AdicionarIrrigacao)]
+    [Description(
+        "Adiciona uma irrigação ativa na conta do token e solicita a criação dos setores e filtros informados."
+    )]
+    [ProducesResponseType<Resumo>(StatusCodes.Status201Created)]
+    [ProducesResponseType<ValidationProblemDetails>(
+        StatusCodes.Status400BadRequest,
+        ResponseResult.ProblemJsonMediaType
+    )]
+    [ProducesResponseType(StatusCodes.Status401Unauthorized)]
+    [ProducesResponseType(StatusCodes.Status403Forbidden)]
+    [ProducesResponseType<ProblemDetails>(
+        StatusCodes.Status409Conflict,
+        ResponseResult.ProblemJsonMediaType
+    )]
+    public Task<IActionResult> Adicionar([FromBody] AdicionarIrrigacao request) => Send(request);
 }
