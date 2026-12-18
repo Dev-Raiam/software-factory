@@ -31,6 +31,8 @@ Tradução canônica de cada termo entre o domínio (português) e o código té
 | Página | `Pagina` | Número da página pedida numa listagem, a partir de 1; padrão 1 (Princípio IX). |
 | Tamanho da página | `TamanhoPagina` | Quantidade de itens pedida por página numa listagem; padrão 20, máximo 100 (Princípio IX). |
 | Termo de pesquisa | `TermoPesquisa` | Texto pesquisado na identificação e nos métodos (CP14). |
+| Existência | `Existencia` | Resposta que diz se a conta tem alguma irrigação, ativa ou arquivada (FUN_IRR_GERENCIAR_IRRIGACOES). |
+| Listagem | `Listagem` | Item da lista paginada de irrigações da conta: id público, identificação, estado cadastral e última movimentação (FUN_IRR_GERENCIAR_IRRIGACOES). |
 | Impedimento | `Impedimento` | Condição que impede arquivar ou remover (RN30, RN37–39, RN84, RN89). |
 | Evento de integração | `IntegrationEvent` | Fato publicado para outros contextos pelo Outbox, com id, momento em UTC e nome de contrato (Princípio VII, ADR-0004). |
 | Usuário | `User` | Pessoa autenticada pelo token JWT; dele vêm a conta atual e as permissões (Princípio VI). |
