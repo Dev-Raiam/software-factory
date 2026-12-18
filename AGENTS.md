@@ -18,7 +18,8 @@ projetos de teste em `tests/`. A API ainda não tem nenhuma feature: expõe
 tratador único de exceções e as configurações obrigatórias `Service:Name` e
 `ConnectionStrings:Irrigacao`, validadas na inicialização. As pastas de `src/` seguem o Princípio III da constituição:
 `Program.cs`, `Setup/` (`ApiConfig`, `OpenApiConfig`), `Features/` (vazia),
-`Domain/` (vazia) e `Infra/`, com os mecanismos técnicos que toda feature usa
+`Domain/` (o agregado `Irrigacao` em `Domain/Entities/Irrigacao/`, com o objeto de valor
+`Identificacao` e o enum `EstadoCadastral`) e `Infra/`, com os mecanismos técnicos que toda feature usa
 (ADR-0001, `docs/adr/0001-mecanismos-tecnicos-proprios-em-infra.md`):
 
 - `Infra/Mediator/`: `Command`, `Query`, `QueryFilter` (paginação `pagina` e
@@ -42,7 +43,8 @@ tratador único de exceções e as configurações obrigatórias `Service:Name` 
 - `Infra/Data/` (ADR-0004): o contexto de dados único `IrrigacaoDbContext` (SQL
   Server, Fluent API em `Mappings/`, migrações em `Migrations/`, filtro global por
   conta nas entidades `ITenant`), `IUnitOfWork<TContexto>` (o `Commit` grava estado
-  e eventos numa transação), o interceptor de conta e `AddIrrigacaoData()`.
+  e eventos numa transação), o interceptor de conta, o marcador `IAggregateRoot` e `AddIrrigacaoData()`;
+  a tabela `dbo.Irrigacoes` é mapeada por `IrrigacaoMapping`.
 - `Infra/Events/`: `IntegrationEvent`, a base dos eventos de integração, que o
   handler adiciona com `AddEvent` e grava com o auxiliar `Commit` do
   `CommandHandler`.
@@ -89,6 +91,8 @@ protegido (`protected_paths` em `factory/config.json`).
   espelhamento de namespace, da ausência de comentários (Roslyn), de classes
   agregadoras de handlers, de modelos de resposta fora de `Response/`, de
   controllers que usam o contexto de dados e de ações sem política de autorização.
+- `tests/Irrigacao.Dominio.Tests/`: testes do domínio sem HTTP (`Identificacao` e
+  `Irrigacao`).
 - `tests/Irrigacao.Infra.Tests/`: testes dos mecanismos de `src/Infra/` sem HTTP
   (varredura de handlers, `ResponseResult`, paginação, lista de `$type`, nomes de
   schema).

@@ -33,6 +33,7 @@ tabela, evento ou integração nova entra aqui no mesmo pull request.
 <!-- Schemas e tabelas de que o serviço é dono. -->
 | Tabela | Conteúdo | Escrita por |
 |---|---|---|
+| `dbo.Irrigacoes` | As irrigações de cada conta (`ContaId`), com identificação única na conta, arquivadas incluídas (índice `IX_Irrigacoes_ContaId_ChaveComparacao`, RN06). | Só este serviço. |
 | `dbo.OutboxMessages` | Eventos de integração pendentes e publicados, do próprio serviço (ADR-0004). | Só `IUnitOfWork.Commit` grava novas linhas; o publicador do Outbox marca tentativas e publicação. |
 
 ## Eventos

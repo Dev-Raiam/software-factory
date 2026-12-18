@@ -8,6 +8,7 @@ Tradução canônica de cada termo entre o domínio (português) e o código té
 | Irrigação | `Irrigacao` | Sistema de irrigação cadastrado na conta; agregado raiz do serviço (PRD-IRR-0001). |
 | Conta | `Conta` | Conta selecionada que isola dados e operações (RN01); vem do token. |
 | Identificação | `Identificacao` | Nome da irrigação, único na conta (CP01, RN06–09). |
+| Chave de comparação | `ChaveComparacao` | Identificação sem diferença de caixa, acentos e espaços externos, única na conta (RN06, RN07). |
 | Estado cadastral | `EstadoCadastral` | Ativa ou Arquivada (CP02, RN24). |
 | Ativa | `Ativa` | Estado cadastral inicial e de uso operacional. |
 | Arquivada | `Arquivada` | Estado cadastral que restringe o uso operacional dos vinculados (RN34). |
