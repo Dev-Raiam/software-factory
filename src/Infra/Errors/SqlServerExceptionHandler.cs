@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using Irrigacao.Api.Infra.Results;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
@@ -6,8 +7,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Irrigacao.Api.Infra.Errors;
 
-public sealed class SqlServerExceptionHandler(IProblemDetailsService problemDetailsService)
-    : IExceptionHandler
+public sealed partial class SqlServerExceptionHandler(
+    IProblemDetailsService problemDetailsService,
+    ILogger<SqlServerExceptionHandler> logger
+) : IExceptionHandler
 {
     public const string DuplicateMessage = "Já existe um registro com os mesmos dados.";
     public const string InUseField = "id";
@@ -33,6 +36,11 @@ public sealed class SqlServerExceptionHandler(IProblemDetailsService problemDeta
             return false;
         }
 
+        if (result.StatusCode == StatusCodes.Status409Conflict)
+        {
+            LogUniqueKeyViolation(logger, sqlException.Number, ConstraintName(sqlException));
+        }
+
         httpContext.Response.StatusCode = result.StatusCode;
 
         return await problemDetailsService.TryWriteAsync(
@@ -54,4 +62,23 @@ public sealed class SqlServerExceptionHandler(IProblemDetailsService problemDeta
 
     private static bool IsDeletion(DbUpdateException update) =>
         update.Entries.Count > 0 && update.Entries.All(entry => entry.State == EntityState.Deleted);
+
+    public static string? ConstraintName(SqlException sqlException) =>
+        QuotedName()
+            .Matches(sqlException.Message)
+            .Select(match => match.Groups["name"].Value)
+            .FirstOrDefault(name => !name.Contains('.', StringComparison.Ordinal));
+
+    [GeneratedRegex("'(?<name>[^']+)'")]
+    private static partial Regex QuotedName();
+
+    [LoggerMessage(
+        Level = LogLevel.Warning,
+        Message = "Violação de chave única no SQL Server: erro {SqlErrorNumber}, índice ou restrição {ConstraintName}."
+    )]
+    private static partial void LogUniqueKeyViolation(
+        ILogger logger,
+        int sqlErrorNumber,
+        string? constraintName
+    );
 }

@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 
 namespace Irrigacao.Integracao.Tests;
 
@@ -17,6 +18,10 @@ public sealed class SqlServerExceptionHandlerTests(BancoDeTestes banco)
     private const string ChavePrimariaRoute = "/teste/chave-primaria";
     private const string RemoverPaiRoute = "/teste/remover-pai";
     private const string IncluirFilhoSemPaiRoute = "/teste/incluir-filho-sem-pai";
+    private const string ValorDuplicado = "valor-duplicado-sensivel-7c1e";
+    private const string TextoDoValorDuplicado = "duplicate key value";
+
+    private readonly LogsCapturados logs = new();
 
     private static readonly string[] DetalhesInternos =
     [
@@ -49,6 +54,34 @@ public sealed class SqlServerExceptionHandlerTests(BancoDeTestes banco)
             problem.RootElement.GetProperty("detail").GetString()
         );
         AssertSemDetalheInterno(body);
+    }
+
+    [Theory]
+    [InlineData(IndiceUnicoRoute, 2601, ContextoDeTeste.IndiceUnicoDoNome)]
+    [InlineData(ChavePrimariaRoute, 2627, "PK_Pais")]
+    public async Task Violacao_de_chave_unica_registra_codigo_e_restricao_sem_os_valores(
+        string route,
+        int codigo,
+        string restricao
+    )
+    {
+        await Get(route);
+
+        var registro = Assert.Single(
+            logs.Todos,
+            log => log.Categoria == typeof(SqlServerExceptionHandler).FullName
+        );
+        Assert.Equal(LogLevel.Warning, registro.Nivel);
+        Assert.Contains(codigo.ToString(), registro.Texto);
+        Assert.Contains(restricao, registro.Texto);
+        Assert.All(
+            logs.Todos,
+            log =>
+            {
+                Assert.DoesNotContain(ValorDuplicado, log.Texto);
+                Assert.DoesNotContain(TextoDoValorDuplicado, log.Texto);
+            }
+        );
     }
 
     [Fact]
@@ -87,9 +120,11 @@ public sealed class SqlServerExceptionHandlerTests(BancoDeTestes banco)
     private async Task<(HttpResponseMessage Response, string Body)> Get(string route)
     {
         await using var factory = new ApiFactory().WithWebHostBuilder(builder =>
-            builder.ConfigureServices(services =>
-                services.AddSingleton<IStartupFilter>(new RotasQueFalhamNoBanco(banco))
-            )
+            builder
+                .ConfigureLogging(logging => logging.AddProvider(logs))
+                .ConfigureServices(services =>
+                    services.AddSingleton<IStartupFilter>(new RotasQueFalhamNoBanco(banco))
+                )
         );
         using var client = factory.CreateClient();
 
@@ -119,20 +154,26 @@ public sealed class SqlServerExceptionHandlerTests(BancoDeTestes banco)
 
         private async Task IncluirNomeRepetido(HttpContext context)
         {
-            var conta = Guid.NewGuid();
-            await using var contexto = banco.CriarContexto(conta);
-            contexto.Add(RegistroDeAmostra.Criar("Repetido"));
+            await using var contexto = banco.CriarContextoComLog(Guid.NewGuid(), Logs(context));
+            contexto.Add(RegistroDeAmostra.Criar(ValorDuplicado));
             await contexto.SaveChangesAsync();
-            contexto.Add(RegistroDeAmostra.Criar("Repetido"));
+            contexto.Add(RegistroDeAmostra.Criar(ValorDuplicado));
             await contexto.SaveChangesAsync();
         }
 
         private async Task IncluirPaiRepetido(HttpContext context)
         {
             var id = Guid.NewGuid();
-            await IncluirPai(id);
-            await IncluirPai(id);
+            await using var contexto = banco.CriarContextoComLog(contaId: null, Logs(context));
+            contexto.Add(Pai.Criar(id));
+            await contexto.SaveChangesAsync();
+            contexto.ChangeTracker.Clear();
+            contexto.Add(Pai.Criar(id));
+            await contexto.SaveChangesAsync();
         }
+
+        private static ILoggerFactory Logs(HttpContext context) =>
+            context.RequestServices.GetRequiredService<ILoggerFactory>();
 
         private async Task RemoverPaiComFilho(HttpContext context)
         {

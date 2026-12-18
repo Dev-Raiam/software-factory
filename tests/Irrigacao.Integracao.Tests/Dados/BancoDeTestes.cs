@@ -1,6 +1,7 @@
 using Irrigacao.Api.Infra.Data;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 
 namespace Irrigacao.Integracao.Tests.Dados;
 
@@ -43,6 +44,15 @@ public class BancoDeTestes : IAsyncLifetime
     public ContextoDeTeste CriarContexto(Guid? contaId) =>
         new(
             new DbContextOptionsBuilder<ContextoDeTeste>().UseSqlServer(ConnectionString).Options,
+            new ContaFixa(contaId)
+        );
+
+    public ContextoDeTeste CriarContextoComLog(Guid? contaId, ILoggerFactory loggerFactory) =>
+        new(
+            new DbContextOptionsBuilder<ContextoDeTeste>()
+                .UseSqlServer(ConnectionString)
+                .UseLoggerFactory(loggerFactory)
+                .Options,
             new ContaFixa(contaId)
         );
 
