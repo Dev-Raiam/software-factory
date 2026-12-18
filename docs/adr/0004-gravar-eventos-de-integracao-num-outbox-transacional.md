@@ -1,6 +1,6 @@
 # ADR-0004: Gravar eventos de integração num Outbox transacional e publicá-los em segundo plano
 
-- **Status**: Proposto
+- **Status**: Aceito
 - **Data**: 18/12/2026
 - **Decisores**: mantenedores do serviço
 - **Relacionado**: Princípios II, V, VI, VII e VIII da constituição; job `factory/004-configurar-persist-ncia-no`
@@ -73,13 +73,19 @@ seguintes).
 - **Isolamento por locatário**: entidades de conta implementam `ITenant` (`ContaId`). O contexto aplica a toda entidade
   `ITenant` do modelo, inclusive de contextos derivados, um filtro global pela conta atual (`ICurrentTenant`); sem conta,
   nenhuma linha volta. `TenantSaveChangesInterceptor` carimba a conta atual nas inclusões e lança
-  `InvalidOperationException` quando não há conta ou quando a inclusão, alteração ou remoção toca outra conta. A conta
+  `InvalidOperationException` quando não há conta ou quando a inclusão, alteração ou remoção toca outra conta.
+  `ContaId` é token de concorrência em toda entidade `ITenant`: todo UPDATE e DELETE filtra também por `ContaId`, e
+  uma entidade de outra conta anexada com o `ContaId` de quem chama não é alterada nem removida
+  (`DbUpdateConcurrencyException`). A conta
   vem do token, pela implementação de `ICurrentTenant` da issue #9; até lá, `NoCurrentTenant` não devolve conta.
   Nenhum código de `src/` usa `IgnoreQueryFilters`.
 - **Erros do SQL Server**: `SqlServerExceptionHandler`, antes do tratador global, responde 409 para 2601/2627
   (`ResponseResult.Conflict`) e 400 com a chave `id` e a orientação de arquivar para 547 quando todas as entradas com
   falha eram remoções. O resto segue para o tratador global (500). A resposta nunca traz mensagem, restrição, tabela ou
-  nome de exceção do SQL.
+  nome de exceção do SQL. Os valores da chave duplicada não chegam aos logs: 2601/2627 são registrados como aviso só
+  com o código do erro e o nome do índice ou da restrição, e o contexto não registra os eventos de falha do EF Core
+  (`SaveChangesFailed`, `CommandError`), cujo texto traria esses valores; a exceção de uma falha não mapeada continua
+  registrada pelo tratador global.
 - **Pacotes** (Princípio VIII): `Microsoft.EntityFrameworkCore.SqlServer` (o .NET não tem acesso a dados relacional
   com migrações; o Princípio VII exige EF Core) e `Microsoft.EntityFrameworkCore.Design` (`PrivateAssets=all`, só para
   gerar migrações), ambos 10.0.16, e a ferramenta local `dotnet-ef` 10.0.16 em `.config/dotnet-tools.json`.

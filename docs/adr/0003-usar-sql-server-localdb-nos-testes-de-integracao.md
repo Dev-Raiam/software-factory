@@ -1,6 +1,6 @@
 # ADR-0003: Usar SQL Server LocalDB nos testes de integração no lugar de Testcontainers
 
-- **Status**: Proposto
+- **Status**: Aceito
 - **Data**: 18/12/2026
 - **Decisores**: mantenedores do serviço
 - **Relacionado**: Princípio X da constituição; job `factory/004-configurar-persist-ncia-no` (issue #10)
