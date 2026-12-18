@@ -28,4 +28,15 @@ public sealed class ApiFeatureStructureTests
             $"Modelos de resposta ficam em Response/ (Princípios III e IV):{Environment.NewLine}{string.Join(Environment.NewLine, violations)}"
         );
     }
+
+    [Fact]
+    public void Controller_nao_usa_o_contexto_de_dados()
+    {
+        var violations = ControllerDataAccessDetector.FindViolations(ApiAssembly.GetTypes());
+
+        Assert.True(
+            violations.Count == 0,
+            $"Controllers não acessam o contexto de dados nem o IUnitOfWork (Princípio III):{Environment.NewLine}{string.Join(Environment.NewLine, violations)}"
+        );
+    }
 }
